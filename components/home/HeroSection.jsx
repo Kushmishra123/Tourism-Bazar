@@ -18,9 +18,10 @@ import {
   Clock,
   Compass,
   Building2,
-  ChevronRight
+  ChevronRight,
+  Flag
 } from 'lucide-react';
-import { WHATSAPP_CONFIG, buildWhatsAppUrl } from '@/lib/whatsapp';
+import { WHATSAPP_CONFIG, buildWhatsAppUrl, formatVisaQuoteMessage } from '@/lib/whatsapp';
 import { countries } from '@/data/countries';
 
 export default function HeroSection() {
@@ -50,10 +51,10 @@ export default function HeroSection() {
 
   // Visa form state
   const [visaForm, setVisaForm] = useState({
+    nationality: 'India',
     country: 'UAE',
     selectedOption: 'Tourist Visa – 30 Days',
     travellers: '1 Traveller',
-    travelMonth: 'Within next 15-30 days',
   });
 
   const handleCountryChange = (countryName) => {
@@ -172,16 +173,12 @@ _Please share available flight combinations with verifiable PNR and instant quot
 
   const handleVisaSubmit = (e) => {
     e.preventDefault();
-    const message = `🛂 *VISA / CLEARANCE SERVICE ENQUIRY*
-━━━━━━━━━━━━━━━━━━━━
-🌍 *Destination Country:* ${visaForm.country}
-📄 *Visa / Service Selected:* ${visaForm.selectedOption}
-👥 *Travellers Count:* ${visaForm.travellers}
-📅 *Target Travel Window:* ${visaForm.travelMonth}
-
-━━━━━━━━━━━━━━━━━━━━
-_Enquiry from Horizon Tourism & Visas Portal_
-_Please share required document checklist, processing timeline, and exact quotation._`;
+    const message = formatVisaQuoteMessage({
+      nationality: visaForm.nationality,
+      country: visaForm.country,
+      visaType: visaForm.selectedOption,
+      travellers: visaForm.travellers,
+    });
 
     window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
   };
@@ -277,9 +274,9 @@ _Please assist with documentation verification, airline clearance, and requireme
 
           {/* Main Headline */}
           <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.15]">
-            Fly Smarter,{' '}
+            Click and{' '}
             <span className="text-[#FACC15]">
-              Travel Confidently.
+              Fly
             </span>
           </h1>
 
@@ -358,8 +355,27 @@ _Please assist with documentation verification, airline clearance, and requireme
                   </div>
                 </div>
 
-                {/* Form Inputs: Destination Country + Dynamic Visa/Service Options */}
+                {/* Form Inputs: Nationality + Destination Country + Dynamic Visa/Service Options + Travellers */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {/* Nationality Dropdown */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                      <Flag className="w-3.5 h-3.5 text-brand-navy" />
+                      <span>Nationality</span>
+                    </label>
+                    <select
+                      value={visaForm.nationality}
+                      onChange={(e) => setVisaForm({ ...visaForm, nationality: e.target.value })}
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                    >
+                      <option value="India">India</option>
+                      <option value="Nepal">Nepal</option>
+                      <option value="Sri Lanka">Sri Lanka</option>
+                      <option value="Bangladesh">Bangladesh</option>
+                      <option value="Africa">Africa</option>
+                    </select>
+                  </div>
+
                   {/* Country Dropdown */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
@@ -413,24 +429,6 @@ _Please assist with documentation verification, airline clearance, and requireme
                       <option value="2 Travellers">2 Travellers</option>
                       <option value="3-4 Travellers (Family)">3-4 Travellers (Family)</option>
                       <option value="5+ Travellers (Group)">5+ Travellers (Group)</option>
-                    </select>
-                  </div>
-
-                  {/* Travel Period */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-brand-navy" />
-                      <span>Travel Period</span>
-                    </label>
-                    <select
-                      value={visaForm.travelMonth}
-                      onChange={(e) => setVisaForm({ ...visaForm, travelMonth: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-                    >
-                      <option value="Urgent (Next 7-10 Days)">Urgent (Next 7-10 Days)</option>
-                      <option value="Within next 15-30 days">Within next 15-30 days</option>
-                      <option value="Next 1-2 Months">Next 1-2 Months</option>
-                      <option value="Flexible Planning">Flexible Planning</option>
                     </select>
                   </div>
                 </div>

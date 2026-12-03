@@ -1,13 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { MapPin, ArrowRight, Compass, MessageCircle, Sparkles } from 'lucide-react';
-import { WHATSAPP_CONFIG, buildWhatsAppUrl } from '@/lib/whatsapp';
+import { MapPin, ArrowRight, Compass, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export default function DestinationExplorerSection() {
   const [activeTab, setActiveTab] = useState('domestic');
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [manualTick, setManualTick] = useState(0);
+  const sliderRef = useRef(null);
 
   const domesticDestinations = [
     {
@@ -139,12 +144,101 @@ Hi Horizon Tourism team, I would like to explore packages, flights, and visa req
 
   const destinations = activeTab === 'domestic' ? domesticDestinations : internationalDestinations;
 
+  const updateScrollState = useCallback(() => {
+    const el = sliderRef.current;
+    if (!el) return;
+
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    const maxScroll = Math.max(0, scrollWidth - clientWidth);
+
+    setCanScrollLeft(scrollLeft > 4);
+    setCanScrollRight(maxScroll > 4 && scrollLeft < maxScroll - 4);
+
+    if (maxScroll <= 4 || destinations.length <= 1) {
+      setActiveIndex(0);
+    } else {
+      const progress = Math.min(1, Math.max(0, scrollLeft / maxScroll));
+      setActiveIndex(Math.round(progress * (destinations.length - 1)));
+    }
+  }, [destinations.length]);
+
+  useEffect(() => {
+    const frameId = requestAnimationFrame(updateScrollState);
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [updateScrollState, activeTab]);
+
+  // Auto-advance slider every 3200ms (pauses on hover, touch, or focus)
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      const el = sliderRef.current;
+      if (!el) return;
+
+      const { scrollLeft, scrollWidth, clientWidth } = el;
+      if (scrollWidth <= clientWidth + 4) return;
+
+      if (scrollLeft + clientWidth >= scrollWidth - 10) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        const firstCard = el.firstElementChild;
+        const cardStepWidth = firstCard
+          ? firstCard.getBoundingClientRect().width + 20
+          : Math.max(280, clientWidth * 0.75);
+        el.scrollBy({ left: cardStepWidth, behavior: 'smooth' });
+      }
+    }, 3200);
+
+    return () => clearInterval(timer);
+  }, [isPaused, activeTab, manualTick]);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    setActiveIndex(0);
+    setManualTick((prev) => prev + 1);
+    if (sliderRef.current) {
+      sliderRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  };
+
+  const scrollSlider = (direction) => {
+    const el = sliderRef.current;
+    if (!el) return;
+
+    setManualTick((prev) => prev + 1);
+    const firstCard = el.firstElementChild;
+    const cardStepWidth = firstCard
+      ? firstCard.getBoundingClientRect().width + 20
+      : Math.max(280, el.clientWidth * 0.75);
+
+    el.scrollBy({
+      left: direction === 'left' ? -cardStepWidth : cardStepWidth,
+      behavior: 'smooth',
+    });
+  };
+
+  const scrollToDot = (index) => {
+    const el = sliderRef.current;
+    if (!el) return;
+
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    if (maxScroll <= 0 || destinations.length <= 1) return;
+
+    setManualTick((prev) => prev + 1);
+    const targetLeft = (index / (destinations.length - 1)) * maxScroll;
+    el.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  };
+
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-white overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/10 text-brand-navy text-xs font-bold uppercase tracking-wider">
             <Compass className="w-3.5 h-3.5" />
             <span>Curated Travel Inspirations</span>
@@ -159,7 +253,8 @@ Hi Horizon Tourism team, I would like to explore packages, flights, and visa req
           {/* Interactive Toggle Pill */}
           <div className="inline-flex flex-col xs:flex-row rounded-2xl bg-slate-100 p-1 sm:p-1.5 border border-slate-200 mt-4 shadow-inner max-w-full">
             <button
-              onClick={() => setActiveTab('domestic')}
+              type="button"
+              onClick={() => handleTabChange('domestic')}
               className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 activeTab === 'domestic'
                   ? 'bg-brand-navy text-white shadow-md'
@@ -169,7 +264,8 @@ Hi Horizon Tourism team, I would like to explore packages, flights, and visa req
               Domestic Destinations (India)
             </button>
             <button
-              onClick={() => setActiveTab('international')}
+              type="button"
+              onClick={() => handleTabChange('international')}
               className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 activeTab === 'international'
                   ? 'bg-brand-navy text-white shadow-md'
@@ -181,14 +277,54 @@ Hi Horizon Tourism team, I would like to explore packages, flights, and visa req
           </div>
         </div>
 
-        {/* Visual Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {destinations.map((dest) => (
-            <div
-              key={dest.id}
-              onClick={() => handleDestinationWhatsApp(dest)}
-              className="group relative h-72 sm:h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-slate-200"
+        {/* Navigation Arrow Controls aligned cleanly above the slider track */}
+        <div className="flex items-center justify-between mb-4">
+          <span className="text-xs font-semibold text-slate-400">
+            Showing {destinations.length} {activeTab === 'domestic' ? 'Domestic' : 'International'} Destinations
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollSlider('left')}
+              disabled={!canScrollLeft}
+              aria-label="Scroll destinations left"
+              className="w-10 h-10 rounded-full flex items-center justify-center bg-white text-[#0C1B33] border border-slate-200 shadow-md hover:bg-[#0C1B33] hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0C1B33] cursor-pointer"
             >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollSlider('right')}
+              disabled={!canScrollRight}
+              aria-label="Scroll destinations right"
+              className="w-10 h-10 rounded-full flex items-center justify-center bg-white text-[#0C1B33] border border-slate-200 shadow-md hover:bg-[#0C1B33] hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0C1B33] cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Horizontal Auto-Moving Slider */}
+        <div
+          className="relative"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
+        >
+          <div
+            ref={sliderRef}
+            onScroll={updateScrollState}
+            onFocusCapture={() => setIsPaused(true)}
+            onBlurCapture={() => setIsPaused(false)}
+            className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 no-scrollbar"
+          >
+            {destinations.map((dest) => (
+              <div
+                key={dest.id}
+                onClick={() => handleDestinationWhatsApp(dest)}
+                className="min-w-[85%] w-[85%] sm:min-w-[47%] sm:w-[47%] md:min-w-[47%] md:w-[47%] lg:min-w-[calc(33.333%-14px)] lg:w-[calc(33.333%-14px)] shrink-0 snap-start group relative h-72 sm:h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-slate-200"
+              >
               {/* Background Photo */}
               <Image
                 src={dest.image}
@@ -236,8 +372,31 @@ Hi Horizon Tourism team, I would like to explore packages, flights, and visa req
                   <ArrowRight className="w-4 h-4 text-brand-yellow group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Interactive Pagination Dots */}
+          {destinations.length > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-3">
+              {destinations.map((dest, idx) => {
+                const isDotActive = idx === activeIndex;
+                return (
+                  <button
+                    key={dest.id}
+                    type="button"
+                    onClick={() => scrollToDot(idx)}
+                    aria-label={`Go to destination ${idx + 1}: ${dest.name}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      isDotActive
+                        ? 'w-6 bg-[#0C1B33]'
+                        : 'w-2 bg-slate-300 hover:bg-slate-400'
+                    }`}
+                  />
+                );
+              })}
             </div>
-          ))}
+          )}
         </div>
 
       </div>

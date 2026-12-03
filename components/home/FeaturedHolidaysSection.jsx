@@ -1,14 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { holidayPackages, holidayCategories } from '@/data/holidays';
-import { Clock, MapPin, ArrowRight, MessageCircle, Sparkles, Check, ChevronRight } from 'lucide-react';
+import { holidayPackages } from '@/data/holidays';
+import { Clock, MapPin, ArrowRight, MessageCircle, Sparkles, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { buildWhatsAppUrl, formatHolidayEnquiryMessage } from '@/lib/whatsapp';
 
 export default function FeaturedHolidaysSection() {
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [manualTick, setManualTick] = useState(0);
+  const sliderRef = useRef(null);
 
   // Filter pills: All, International, Domestic, Umrah
   const filterPills = [
@@ -22,6 +28,95 @@ export default function FeaturedHolidaysSection() {
     ? holidayPackages
     : holidayPackages.filter((pkg) => pkg.category === selectedCategory);
 
+  const updateScrollState = useCallback(() => {
+    const el = sliderRef.current;
+    if (!el) return;
+
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    const maxScroll = Math.max(0, scrollWidth - clientWidth);
+
+    setCanScrollLeft(scrollLeft > 4);
+    setCanScrollRight(maxScroll > 4 && scrollLeft < maxScroll - 4);
+
+    if (maxScroll <= 4 || filteredPackages.length <= 1) {
+      setActiveIndex(0);
+    } else {
+      const progress = Math.min(1, Math.max(0, scrollLeft / maxScroll));
+      setActiveIndex(Math.round(progress * (filteredPackages.length - 1)));
+    }
+  }, [filteredPackages.length]);
+
+  useEffect(() => {
+    const frameId = requestAnimationFrame(updateScrollState);
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [updateScrollState, selectedCategory]);
+
+  // Auto-advance slider every 3200ms (pauses on hover, touch, or focus)
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      const el = sliderRef.current;
+      if (!el) return;
+
+      const { scrollLeft, scrollWidth, clientWidth } = el;
+      if (scrollWidth <= clientWidth + 4) return;
+
+      if (scrollLeft + clientWidth >= scrollWidth - 10) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        const firstCard = el.firstElementChild;
+        const cardStepWidth = firstCard
+          ? firstCard.getBoundingClientRect().width + 20
+          : Math.max(280, clientWidth * 0.75);
+        el.scrollBy({ left: cardStepWidth, behavior: 'smooth' });
+      }
+    }, 3200);
+
+    return () => clearInterval(timer);
+  }, [isPaused, selectedCategory, manualTick]);
+
+  const handleCategoryChange = (categoryId) => {
+    setSelectedCategory(categoryId);
+    setActiveIndex(0);
+    setManualTick((prev) => prev + 1);
+    if (sliderRef.current) {
+      sliderRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
+  };
+
+  const scrollSlider = (direction) => {
+    const el = sliderRef.current;
+    if (!el) return;
+
+    setManualTick((prev) => prev + 1);
+    const firstCard = el.firstElementChild;
+    const cardStep = firstCard
+      ? firstCard.getBoundingClientRect().width + 20
+      : Math.max(280, el.clientWidth * 0.75);
+
+    el.scrollBy({
+      left: direction === 'left' ? -cardStep : cardStep,
+      behavior: 'smooth',
+    });
+  };
+
+  const scrollToDot = (index) => {
+    const el = sliderRef.current;
+    if (!el) return;
+
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    if (maxScroll <= 0 || filteredPackages.length <= 1) return;
+
+    setManualTick((prev) => prev + 1);
+    const targetLeft = (index / (filteredPackages.length - 1)) * maxScroll;
+    el.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  };
+
   const handleEnquire = (pkg) => {
     const url = buildWhatsAppUrl(formatHolidayEnquiryMessage({
       packageName: pkg.title,
@@ -33,7 +128,7 @@ export default function FeaturedHolidaysSection() {
   };
 
   return (
-    <section id="holiday-deals" className="py-20 bg-slate-50 border-t border-slate-200/60">
+    <section id="holiday-deals" className="py-20 bg-slate-50 border-t border-slate-200/60 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -44,20 +139,44 @@ export default function FeaturedHolidaysSection() {
               <span>Handpicked Holiday Deals</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
-              Featured Deals & Holiday Packages
+              Featured Deals &amp; Holiday Packages
             </h2>
             <p className="text-base text-brand-muted">
               Choose from high-converting domestic getaways, international city and beach escapes, or spiritual Umrah pilgrimages with end-to-end guidance.
             </p>
           </div>
 
-          <Link
-            href="/holidays"
-            className="inline-flex items-center gap-2 text-brand-navy hover:text-brand-navy-light font-bold text-sm transition-colors self-start md:self-auto group"
-          >
-            <span>Browse All Packages</span>
-            <ArrowRight className="w-4 h-4 text-brand-yellow group-hover:translate-x-1 transition-transform" />
-          </Link>
+          <div className="flex items-center justify-between sm:justify-end gap-4 self-stretch sm:self-start md:self-auto">
+            <Link
+              href="/holidays"
+              className="inline-flex items-center gap-2 text-brand-navy hover:text-brand-navy-light font-bold text-sm transition-colors group"
+            >
+              <span>Browse All Packages</span>
+              <ArrowRight className="w-4 h-4 text-brand-yellow group-hover:translate-x-1 transition-transform" />
+            </Link>
+
+            {/* Left & Right Slider Controls */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollSlider('left')}
+                disabled={!canScrollLeft}
+                aria-label="Scroll holiday packages left"
+                className="w-10 h-10 rounded-full flex items-center justify-center bg-white text-[#0C1B33] border border-slate-200 shadow-lg hover:bg-[#0C1B33] hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0C1B33] cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollSlider('right')}
+                disabled={!canScrollRight}
+                aria-label="Scroll holiday packages right"
+                className="w-10 h-10 rounded-full flex items-center justify-center bg-white text-[#0C1B33] border border-slate-200 shadow-lg hover:bg-[#0C1B33] hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0C1B33] cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Category Filter Pills (All, International, Domestic, Umrah) */}
@@ -67,7 +186,7 @@ export default function FeaturedHolidaysSection() {
             return (
               <button
                 key={pill.id}
-                onClick={() => setSelectedCategory(pill.id)}
+                onClick={() => handleCategoryChange(pill.id)}
                 className={`px-4 xs:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'bg-brand-navy text-white shadow-md shadow-brand-navy/20 scale-[1.02]'
@@ -80,13 +199,48 @@ export default function FeaturedHolidaysSection() {
           })}
         </div>
 
-        {/* Packages Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-          {filteredPackages.map((pkg) => (
-            <div
-              key={pkg.id}
-              className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-brand-yellow shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+        {/* Horizontal Carousel Container */}
+        <div
+          className="relative"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
+        >
+          {/* Desktop Edge Overlay Controls */}
+          {canScrollLeft && (
+            <button
+              type="button"
+              onClick={() => scrollSlider('left')}
+              aria-label="Previous holiday packages"
+              className="hidden lg:flex absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center bg-white text-[#0C1B33] border border-slate-200 shadow-lg hover:bg-[#0C1B33] hover:text-white transition cursor-pointer"
             >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          )}
+          {canScrollRight && (
+            <button
+              type="button"
+              onClick={() => scrollSlider('right')}
+              aria-label="Next holiday packages"
+              className="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full items-center justify-center bg-white text-[#0C1B33] border border-slate-200 shadow-lg hover:bg-[#0C1B33] hover:text-white transition cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          )}
+
+          <div
+            ref={sliderRef}
+            onScroll={updateScrollState}
+            onFocusCapture={() => setIsPaused(true)}
+            onBlurCapture={() => setIsPaused(false)}
+            className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 no-scrollbar"
+          >
+            {filteredPackages.map((pkg) => (
+              <div
+                key={pkg.id}
+                className="min-w-[85%] w-[85%] sm:min-w-[46%] sm:w-[46%] md:min-w-[47%] md:w-[47%] lg:min-w-[calc(25%-15px)] lg:w-[calc(25%-15px)] snap-start shrink-0 group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-brand-yellow shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              >
               {/* Cover Image with Badges */}
               <div className="relative h-52 w-full bg-slate-100 overflow-hidden">
                 <Image
@@ -170,8 +324,31 @@ export default function FeaturedHolidaysSection() {
                   </div>
                 </div>
               </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Interactive Progress / Pagination Dots */}
+          {filteredPackages.length > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-3">
+              {filteredPackages.map((pkg, idx) => {
+                const isDotActive = idx === activeIndex;
+                return (
+                  <button
+                    key={pkg.id}
+                    type="button"
+                    onClick={() => scrollToDot(idx)}
+                    aria-label={`Go to package ${idx + 1}: ${pkg.title}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      isDotActive
+                        ? 'w-6 bg-[#0C1B33]'
+                        : 'w-2 bg-slate-300 hover:bg-slate-400'
+                    }`}
+                  />
+                );
+              })}
             </div>
-          ))}
+          )}
         </div>
 
         {/* Bottom Banner */}
