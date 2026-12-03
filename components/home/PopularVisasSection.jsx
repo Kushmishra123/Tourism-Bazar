@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import { countries } from '@/data/countries';
 import { ArrowRight, Globe2, ShieldCheck, Check } from 'lucide-react';
 
@@ -47,15 +47,15 @@ export default function PopularVisasSection() {
               className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-brand-yellow hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               {/* Country Image */}
-              <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
-                <Image
+              <div className="relative h-44 w-full bg-[#0C1B33] overflow-hidden">
+                <SafeImage
                   src={country.cardImage}
                   alt={country.name}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/85 via-brand-navy-dark/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/90 via-[#142B50]/50 to-transparent" />
                 
                 {/* Flag and Region Badge */}
                 <div className="absolute top-3 left-3 flex items-center gap-2">

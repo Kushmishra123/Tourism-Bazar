@@ -45,13 +45,13 @@ export default function HowItWorksSection() {
   };
 
   return (
-    <section className="py-20 bg-slate-50 border-t border-slate-200/80">
+    <section className="py-20 bg-[#F4F7FB] bg-navy-grid border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/10 text-brand-navy text-xs font-bold uppercase tracking-wider">
-            <span>Seamless & Transparent Process</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/10 border border-brand-navy/15 text-brand-navy text-xs font-extrabold uppercase tracking-wider">
+            <span>Seamless &amp; Transparent Process</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
             How It Works in 4 Easy Steps
@@ -63,20 +63,22 @@ export default function HowItWorksSection() {
 
         {/* Steps Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          {/* Desktop connecting dashed flight line */}
+          <div className="hidden lg:block absolute top-14 left-16 right-16 border-t-2 border-dashed border-[#142B50]/20 pointer-events-none" />
           {steps.map((item, index) => {
             const Icon = item.icon;
             return (
               <div
                 key={index}
-                className="relative bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+                className="relative z-10 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 hover:border-[#FACC15]/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
               >
                 <div>
                   {/* Top Bar with Icon & Step Number */}
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-brand-navy group-hover:bg-brand-navy-light flex items-center justify-center text-brand-yellow shadow-md transition-colors">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0C1B33] to-[#1E3F75] group-hover:from-[#FACC15] group-hover:to-[#EAB308] flex items-center justify-center text-brand-yellow group-hover:text-[#0C1B33] shadow-md transition-all duration-200">
                       <Icon className="w-6 h-6 stroke-[2.2]" />
                     </div>
-                    <span className="text-4xl font-black text-slate-200 group-hover:text-brand-yellow/50 transition-colors tracking-tighter">
+                    <span className="text-4xl font-black text-slate-200 group-hover:text-brand-yellow/60 transition-colors tracking-tighter">
                       {item.step}
                     </span>
                   </div>

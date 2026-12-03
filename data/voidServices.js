@@ -33,7 +33,7 @@ export const VOID_TICKET_SERVICES = [
     id: 'indigo-return',
     shortLabel: 'IndiGo Return Cancellation',
     title: 'INDIGO RETURN CANCELLATION TICKETS',
-    badge: 'Cheapest Available Rates',
+    badge: 'Cheapest Available Rates!',
     highlights: [
       'IndiGo Return Flight Reservations with Cancellation Options for Visa Applications & Travel Documentation',
       'Cheapest Available Rates',

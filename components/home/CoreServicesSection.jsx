@@ -173,7 +173,7 @@ export default function CoreServicesSection() {
             return (
               <div
                 key={service.id}
-                className="group relative flex flex-col justify-between bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-yellow/80 transition-all duration-300 p-6 sm:p-7 hover:-translate-y-1 overflow-hidden"
+                className="group relative flex flex-col justify-between bg-white rounded-3xl border border-slate-200/90 border-t-[3px] border-t-[#142B50] hover:border-t-[#FACC15] shadow-sm hover:shadow-xl hover:border-brand-yellow/80 transition-all duration-300 p-6 sm:p-7 hover:-translate-y-1 overflow-hidden"
               >
                 {/* Top Ambient Highlight */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-brand-yellow/5 rounded-full blur-2xl pointer-events-none group-hover:bg-brand-yellow/15 transition-colors" />
@@ -181,7 +181,7 @@ export default function CoreServicesSection() {
                 <div className="space-y-4 relative z-10">
                   {/* Card Header: Icon & Badge */}
                   <div className="flex items-center justify-between gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-brand-navy text-brand-yellow flex items-center justify-center shadow-md shadow-brand-navy/10 group-hover:bg-brand-yellow group-hover:text-brand-dark transition-colors duration-200 shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0C1B33] to-[#1E3F75] text-brand-yellow flex items-center justify-center shadow-md shadow-brand-navy/15 group-hover:from-[#FACC15] group-hover:to-[#EAB308] group-hover:text-brand-dark transition-all duration-200 shrink-0">
                       <Icon className="w-6 h-6 stroke-[2]" />
                     </div>
 

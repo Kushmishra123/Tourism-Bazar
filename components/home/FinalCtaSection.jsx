@@ -13,9 +13,18 @@ export default function FinalCtaSection() {
   };
 
   return (
-    <section className="py-20 bg-brand-navy relative overflow-hidden text-white">
-      {/* Background patterns */}
-      <div className="absolute inset-0 bg-radial-gradient from-brand-navy-light/40 to-transparent pointer-events-none" />
+    <section className="py-20 sm:py-24 bg-navy-glow relative overflow-hidden text-white border-t border-white/10">
+      {/* Background decorative arcs */}
+      <div className="absolute -top-20 right-10 w-80 h-80 rounded-full bg-brand-yellow/10 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-10 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none" />
+      <svg
+        className="absolute inset-0 w-full h-full opacity-15 pointer-events-none"
+        viewBox="0 0 1200 400"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M-40 340 C 300 60, 900 60, 1240 320" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="6 8" />
+      </svg>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-yellow/15 border border-brand-yellow/30 text-brand-yellow text-xs font-bold uppercase tracking-wider">

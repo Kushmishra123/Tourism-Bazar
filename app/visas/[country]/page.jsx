@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
 import { countries } from '@/data/countries';
 import { buildMetadata } from '@/lib/seo';
@@ -35,8 +35,8 @@ export default function CountryVisaPage({ params }) {
   return (
     <div className="bg-slate-50 min-h-screen pb-20">
       {/* Hero Header with Destination Image */}
-      <div className="relative min-h-[360px] sm:min-h-[420px] flex items-end bg-brand-navy overflow-hidden">
-        <Image
+      <div className="relative min-h-[360px] sm:min-h-[420px] flex items-end bg-[#0C1B33] overflow-hidden">
+        <SafeImage
           src={country.heroImage}
           alt={country.name}
           fill
@@ -44,7 +44,7 @@ export default function CountryVisaPage({ params }) {
           sizes="100vw"
           className="object-cover object-center opacity-40 mix-blend-overlay"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/60 to-brand-navy-dark/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/95 via-[#142B50]/65 to-[#0C1B33]/75" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full">
           {/* Breadcrumb */}

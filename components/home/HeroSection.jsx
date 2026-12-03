@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import { 
   Plane, 
   Globe2, 
@@ -32,7 +32,6 @@ export default function HeroSection() {
   // Pill Sub-options state per tab
   const [voidServiceId, setVoidServiceId] = useState('live-pnr-dummy');
   const [flightSubOption, setFlightSubOption] = useState('One Way');
-  const [visaSubOption, setVisaSubOption] = useState('All Options');
   const [holidaySubOption, setHolidaySubOption] = useState('International');
   const [docSubOption, setDocSubOption] = useState('OK to Board (OTB)');
 
@@ -73,22 +72,12 @@ export default function HeroSection() {
     countries[0];
   const currentVisaOptions = getVisasForNationality(selectedCountryObj, visaForm.nationality);
 
-  // Filter options based on sub-option filter if user clicks pill
-  const filteredVisaOptions = visaSubOption === 'Visas Only'
-    ? currentVisaOptions.filter(v => v.category !== 'service')
-    : visaSubOption === 'Services Only'
-      ? currentVisaOptions.filter(v => v.category === 'service')
-      : currentVisaOptions;
-
-  const activeVisaOptions = filteredVisaOptions.length > 0 ? filteredVisaOptions : currentVisaOptions;
-
   const handleNationalityChange = (newNationality) => {
     const nextEligible = getCountriesForNationality(newNationality);
     const keepCurrent = nextEligible.find((c) => c.name === visaForm.country);
     const nextCountry = keepCurrent || nextEligible[0];
     const nextOptions = getVisasForNationality(nextCountry, newNationality);
 
-    setVisaSubOption('All Options');
     setVisaForm((prev) => ({
       ...prev,
       nationality: newNationality,
@@ -102,30 +91,12 @@ export default function HeroSection() {
       eligibleCountries.find((c) => c.name === countryName) ||
       countries.find((c) => c.name === countryName);
     const options = getVisasForNationality(selected, visaForm.nationality);
-    const filtered = visaSubOption === 'Visas Only'
-      ? options.filter((v) => v.category !== 'service')
-      : visaSubOption === 'Services Only'
-        ? options.filter((v) => v.category === 'service')
-        : options;
 
     setVisaForm((prev) => ({
       ...prev,
       country: countryName,
-      selectedOption: (filtered[0] || options[0])?.title || '',
+      selectedOption: options[0]?.title || '',
     }));
-  };
-
-  const handleVisaSubOptionChange = (option) => {
-    setVisaSubOption(option);
-    const nextFiltered = option === 'Visas Only'
-      ? currentVisaOptions.filter((v) => v.category !== 'service')
-      : option === 'Services Only'
-        ? currentVisaOptions.filter((v) => v.category === 'service')
-        : currentVisaOptions;
-
-    if (nextFiltered.length > 0 && !nextFiltered.some((v) => v.title === visaForm.selectedOption)) {
-      setVisaForm((prev) => ({ ...prev, selectedOption: nextFiltered[0].title }));
-    }
   };
 
   // Holidays form state
@@ -322,8 +293,8 @@ _Please assist with documentation verification, airline clearance, and requireme
   return (
     <section className="relative min-h-[720px] lg:min-h-[800px] flex items-center justify-center overflow-hidden pt-6 pb-12 lg:pt-8 lg:pb-16">
       {/* Atmospheric Soft-Blurred Aviation/Sunset Sky Background with Deep Navy Gradient */}
-      <div className="absolute inset-0 z-0">
-        <Image
+      <div className="absolute inset-0 z-0 bg-[#0C1B33]">
+        <SafeImage
           src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1920&auto=format&fit=crop"
           alt="International travel and flights"
           fill
@@ -331,34 +302,56 @@ _Please assist with documentation verification, airline clearance, and requireme
           sizes="100vw"
           className="object-cover object-center filter blur-[1px] brightness-90"
         />
-        {/* Deep navy/indigo gradient tint so white text pops cleanly */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0C1B33]/90 via-[#142B50]/80 to-[#0C1B33]/95" />
-        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-brand-yellow/15 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
+        {/* Deep navy/indigo gradient tint + subtle flight arc watermark so white text pops cleanly */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07101E]/90 via-[#142B50]/78 to-[#0C1B33]/95" />
+        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-brand-yellow/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-sky-400/20 blur-3xl pointer-events-none" />
+        {/* Decorative Flight Trajectory Arcs */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-20 pointer-events-none"
+          viewBox="0 0 1440 720"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-80 540 C 320 180, 1080 160, 1520 480"
+            stroke="#FACC15"
+            strokeWidth="1.5"
+            strokeDasharray="6 8"
+          />
+          <path
+            d="M-40 620 C 420 310, 980 280, 1480 560"
+            stroke="#38BDF8"
+            strokeWidth="1"
+            strokeDasharray="4 8"
+          />
+          <circle cx="340" cy="312" r="4" fill="#FACC15" />
+          <circle cx="1110" cy="296" r="4" fill="#38BDF8" />
+        </svg>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full max-w-full">
         
         {/* 3. FROSTED GLASSMORPHIC HERO CARD */}
-        <div className="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-5 sm:p-7 md:p-9 shadow-xl max-w-3xl mx-auto mb-6 sm:mb-8 text-center text-white space-y-3">
+        <div className="bg-[#0C1B33]/55 backdrop-blur-xl border border-white/25 ring-1 ring-inset ring-[#FACC15]/20 rounded-3xl p-5 sm:p-7 md:p-9 shadow-[0_24px_60px_-15px_rgba(7,16,30,0.75)] max-w-3xl mx-auto mb-6 sm:mb-8 text-center text-white space-y-3">
           
           {/* Top row: two uppercase micro-labels separated by a small yellow dot */}
-          <div className="flex items-center justify-center gap-2 text-[10px] sm:text-xs font-bold tracking-wider text-slate-200 uppercase">
+          <div className="flex items-center justify-center gap-2 text-[10px] sm:text-xs font-bold tracking-widest text-slate-200 uppercase">
             <span>HORIZON TOURISM &amp; VISAS</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15]" />
             <span className="text-[#FACC15]">35 COUNTRIES DIRECT DESK</span>
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.15]">
+          <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] drop-shadow-sm">
             Click and{' '}
-            <span className="text-[#FACC15]">
+            <span className="bg-gradient-to-r from-[#FEF08A] via-[#FACC15] to-[#F59E0B] bg-clip-text text-transparent">
               Fly
             </span>
           </h1>
 
           {/* Concise 2-line Subtitle */}
-          <p className="text-slate-200 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
+          <p className="text-slate-200/95 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
             35 Countries • Visas, E-Visas &amp; Clearance Services, plus verifiable void tickets quoted on WhatsApp in minutes.
           </p>
         </div>
@@ -399,35 +392,12 @@ _Please assist with documentation verification, airline clearance, and requireme
 
             {/* TAB 1: VISAS (Default Primary Service) */}
             {activeTab === 'visas' && (
-              <form onSubmit={handleVisaSubmit} className="space-y-4 sm:space-y-6 w-full max-w-full">
+              <form onSubmit={handleVisaSubmit} className="space-y-4 sm:space-y-5 w-full max-w-full">
                 
-                {/* Pill-Shaped Radio Option Buttons */}
-                <div className="flex flex-wrap items-center gap-2 pb-3 sm:pb-4 border-b border-slate-100 w-full max-w-full">
-                  {['All Options', 'Visas Only', 'Services Only'].map((option) => {
-                    const isSelected = visaSubOption === option;
-                    return (
-                      <button
-                        key={option}
-                        type="button"
-                        onClick={() => handleVisaSubOptionChange(option)}
-                        className={`rounded-full border-2 px-3.5 py-2 sm:px-5 sm:py-2.5 flex items-center gap-2 text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer ${
-                          isSelected
-                            ? 'border-brand-navy bg-brand-navy/10 text-brand-navy shadow-sm'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
-                        }`}
-                      >
-                        <span className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                          isSelected ? 'border-brand-navy' : 'border-slate-300'
-                        }`}>
-                          {isSelected && <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-brand-navy" />}
-                        </span>
-                        <span>{option}</span>
-                      </button>
-                    );
-                  })}
-
-                  <div className="ml-auto hidden md:flex items-center gap-1.5 text-xs text-blue-700 bg-blue-50 px-3 py-1.5 rounded-full font-semibold border border-blue-200">
-                    <Globe2 className="w-4 h-4 text-blue-600" />
+                {/* Compact Top Eligibility Row */}
+                <div className="flex items-center justify-end pb-2 sm:pb-3 border-b border-slate-100 w-full max-w-full">
+                  <div className="inline-flex items-center gap-1.5 text-xs text-blue-700 bg-blue-50 px-3 py-1.5 rounded-full font-semibold border border-blue-200">
+                    <Globe2 className="w-4 h-4 text-blue-600 shrink-0" />
                     <span>
                       {visaForm.nationality === 'Africa'
                         ? '29 Countries • On Request / Embassy Assessment'
@@ -494,7 +464,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                       onChange={(e) => setVisaForm({ ...visaForm, selectedOption: e.target.value })}
                       className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                     >
-                      {activeVisaOptions.map((opt) => (
+                      {currentVisaOptions.map((opt) => (
                         <option key={opt.id} value={opt.title}>
                           {opt.category === 'service' ? '⚡ ' : '📄 '}{opt.title}
                         </option>

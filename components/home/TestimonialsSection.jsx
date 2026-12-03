@@ -29,11 +29,11 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section className="py-20 bg-slate-50 border-t border-slate-200/60">
+    <section className="py-20 bg-[#F4F7FB] border-t border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-200/80 text-brand-navy text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/10 border border-brand-navy/15 text-brand-navy text-xs font-extrabold uppercase tracking-wider">
             <span>Traveler Experiences</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
@@ -49,7 +49,7 @@ export default function TestimonialsSection() {
           {reviews.map((r) => (
             <div
               key={r.id}
-              className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between relative"
+              className="bg-white rounded-2xl p-7 border border-slate-200/90 border-t-[3px] border-t-[#142B50] hover:border-t-[#FACC15] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative hover:-translate-y-1"
             >
               <div className="space-y-4">
                 {/* Stars & Quote Icon */}

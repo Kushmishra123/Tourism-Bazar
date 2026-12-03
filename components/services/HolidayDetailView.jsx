@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
 import { 
   Clock, MapPin, Check, X, Calendar, Building, MessageCircle, 
@@ -43,8 +43,8 @@ export default function HolidayDetailView({ pkg }) {
         {/* Gallery Section (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
           {/* Main Large Display Image */}
-          <div className="relative h-[340px] sm:h-[440px] rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-md">
-            <Image
+          <div className="relative h-[340px] sm:h-[440px] rounded-3xl overflow-hidden bg-[#0C1B33] border border-slate-200 shadow-md">
+            <SafeImage
               src={selectedImage}
               alt={pkg.title}
               fill
@@ -52,6 +52,7 @@ export default function HolidayDetailView({ pkg }) {
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover transition-all duration-300"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/70 via-transparent to-transparent pointer-events-none" />
             <div className="absolute top-4 left-4 bg-brand-navy/90 backdrop-blur-sm text-brand-yellow text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-brand-yellow/30">
               <Clock className="w-4 h-4" />
               <span>{pkg.duration}</span>
@@ -72,7 +73,7 @@ export default function HolidayDetailView({ pkg }) {
                     selectedImage === img ? 'border-brand-yellow shadow-md scale-105' : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <Image src={img} alt={`Gallery ${idx + 1}`} fill className="object-cover" />
+                  <SafeImage src={img} alt={`Gallery ${idx + 1}`} fill className="object-cover" />
                 </button>
               ))}
             </div>

@@ -68,7 +68,7 @@ export const holidayPackages = [
     gallery: [
       "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1571536802807-30451e3955d8?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80"
     ],
     overview: "Experience Shimla's colonial Ridge and Kufri snow slopes combined with Manali's Solang Valley, Atal Tunnel, Hadimba Temple, and scenic Kullu river rafting.",
     hotelInfo: {
@@ -187,9 +187,9 @@ export const holidayPackages = [
     startingPrice: "₹13,499",
     priceDisplay: "From ₹13,499",
     featured: true,
-    coverImage: "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop",
+    coverImage: "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1200&auto=format&fit=crop"
     ],
     overview: "Explore the Queen of Hills in Mussoorie and the Lake District of India in Nainital—covering Kempty Falls, Lal Tibba, Naini Lake boating, and Bhimtal.",
@@ -673,9 +673,9 @@ export const holidayPackages = [
     startingPrice: "₹28,999",
     priceDisplay: "From ₹28,999",
     featured: false,
-    coverImage: "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop",
+    coverImage: "https://images.unsplash.com/photo-1616606484004-5ef3cc46e39d?auto=format&fit=crop&w=1200&q=80",
     gallery: [
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1616606484004-5ef3cc46e39d?auto=format&fit=crop&w=1200&q=80"
     ],
     overview: "Sacred Himalayan CharDham pilgrimage covering Yamunotri, Gangotri, Kedarnath, and Badrinath with Yatra registration, deluxe stays, and helicopter assistance.",
     hotelInfo: {

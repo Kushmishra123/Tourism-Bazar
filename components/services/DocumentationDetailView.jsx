@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
 import { 
   PlaneTakeoff, FileCheck, Building2, ShieldCheck, 
@@ -45,8 +45,8 @@ export default function DocumentationDetailView({ service }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Information Section (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="relative h-64 sm:h-80 w-full rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-md">
-            <Image
+          <div className="relative h-64 sm:h-80 w-full rounded-3xl overflow-hidden bg-[#0C1B33] border border-slate-200 shadow-md">
+            <SafeImage
               src={service.heroImage}
               alt={service.title}
               fill
@@ -54,7 +54,7 @@ export default function DocumentationDetailView({ service }) {
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/90 via-brand-navy-dark/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/90 via-[#142B50]/50 to-transparent" />
             <div className="absolute top-4 left-4 bg-brand-yellow text-brand-dark text-xs font-bold px-3 py-1 rounded-full shadow-sm">
               {service.badge}
             </div>

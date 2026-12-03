@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import { holidayPackages, holidayCategories } from '@/data/holidays';
 import { Clock, MapPin, ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
 import { buildWhatsAppUrl, formatHolidayEnquiryMessage } from '@/lib/whatsapp';
@@ -52,15 +52,15 @@ export default function HolidayPackageDirectory() {
             className="group flex flex-col bg-white rounded-3xl overflow-hidden border border-slate-200/90 hover:border-brand-yellow/60 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
           >
             {/* Image Container */}
-            <div className="relative h-60 w-full bg-slate-100 overflow-hidden">
-              <Image
+            <div className="relative h-48 sm:h-60 w-full bg-[#0C1B33] overflow-hidden">
+              <SafeImage
                 src={pkg.coverImage}
                 alt={pkg.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/85 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/90 via-[#142B50]/50 to-transparent" />
               
               {/* Duration Badge */}
               <div className="absolute top-3.5 left-3.5 bg-brand-navy/90 backdrop-blur-sm text-brand-yellow text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5 border border-brand-yellow/30">

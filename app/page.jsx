@@ -1,5 +1,7 @@
 import HeroSection from '@/components/home/HeroSection';
 import TrustStatsSection from '@/components/home/TrustStatsSection';
+import TrendingVisasSlider from '@/components/home/TrendingVisasSlider';
+import VoidTicketsSlider from '@/components/home/VoidTicketsSlider';
 import FeaturedHolidaysSection from '@/components/home/FeaturedHolidaysSection';
 import DestinationExplorerSection from '@/components/home/DestinationExplorerSection';
 import CoreServicesSection from '@/components/home/CoreServicesSection';
@@ -19,7 +21,13 @@ export default function HomePage() {
       {/* 2. 4-COLUMN TRUST METRICS STRIP */}
       <TrustStatsSection />
 
-      {/* 3. DEALS & PACKAGES CAROUSEL/GRID (WITH CATEGORY PILLS) */}
+      {/* 3. TRENDING VISAS AUTO-MOVING SLIDER */}
+      <TrendingVisasSlider />
+
+      {/* 4. VOID TICKETS, RETURN CANCELLATIONS & LIVE HOTEL BOOKINGS SLIDER */}
+      <VoidTicketsSlider />
+
+      {/* 5. DEALS & PACKAGES CAROUSEL (WITH CATEGORY PILLS) */}
       <FeaturedHolidaysSection />
 
       {/* 5. DESTINATION EXPLORER GRID (DOMESTIC & INTERNATIONAL TABS) */}

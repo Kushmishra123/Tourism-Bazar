@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import { holidayPackages } from '@/data/holidays';
 import { Clock, MapPin, ArrowRight, MessageCircle, Sparkles, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { buildWhatsAppUrl, formatHolidayEnquiryMessage } from '@/lib/whatsapp';
@@ -242,15 +242,15 @@ export default function FeaturedHolidaysSection() {
                 className="min-w-[85%] w-[85%] sm:min-w-[46%] sm:w-[46%] md:min-w-[47%] md:w-[47%] lg:min-w-[calc(25%-15px)] lg:w-[calc(25%-15px)] snap-start shrink-0 group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-brand-yellow shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
               {/* Cover Image with Badges */}
-              <div className="relative h-52 w-full bg-slate-100 overflow-hidden">
-                <Image
+              <div className="relative h-48 sm:h-52 w-full bg-[#0C1B33] overflow-hidden">
+                <SafeImage
                   src={pkg.coverImage}
                   alt={pkg.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/90 via-[#142B50]/50 to-transparent" />
                 
                 {/* Duration Badge (e.g. 4 Nights / 5 Days) */}
                 <div className="absolute top-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-brand-yellow text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5 border border-brand-yellow/30 shadow-sm">

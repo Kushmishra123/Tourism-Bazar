@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import { MapPin, ArrowRight, Compass, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
@@ -58,7 +58,7 @@ export default function DestinationExplorerSection() {
       tag: 'Hills & Emerald Lakes',
       price: 'From ₹13,499',
       duration: '5N / 6D',
-      image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=800&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=800&q=80',
     },
     {
       id: 'andaman',
@@ -353,7 +353,7 @@ Hi Horizon Tourism team, I would like to explore packages, flights, and visa req
                 className="min-w-[85%] w-[85%] sm:min-w-[47%] sm:w-[47%] md:min-w-[47%] md:w-[47%] lg:min-w-[calc(33.333%-14px)] lg:w-[calc(33.333%-14px)] shrink-0 snap-start group relative h-72 sm:h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border border-slate-200"
               >
               {/* Background Photo */}
-              <Image
+              <SafeImage
                 src={dest.image}
                 alt={dest.name}
                 fill
@@ -362,7 +362,7 @@ Hi Horizon Tourism team, I would like to explore packages, flights, and visa req
               />
 
               {/* Gradient Dark Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark via-brand-navy-dark/40 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/90 via-[#142B50]/50 to-transparent opacity-95 transition-opacity" />
 
               {/* Top Badges */}
               <div className="absolute top-4 left-4 right-4 flex items-center justify-between">

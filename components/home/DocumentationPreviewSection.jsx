@@ -13,9 +13,18 @@ export default function DocumentationPreviewSection() {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-brand-navy-dark via-brand-navy to-brand-navy-light rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden">
-          {/* Subtle background glow */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-navy-glow rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl border border-white/10 relative overflow-hidden">
+          {/* Subtle background glow & geometric aviation arc */}
+          <div className="absolute top-0 right-0 w-80 h-80 bg-brand-yellow/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-sky-400/10 rounded-full blur-3xl pointer-events-none" />
+          <svg
+            className="absolute inset-0 w-full h-full opacity-15 pointer-events-none"
+            viewBox="0 0 1200 500"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M-50 420 Q 450 80 1250 320" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="5 8" />
+          </svg>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Header & Intro */}

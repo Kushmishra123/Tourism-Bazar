@@ -14,13 +14,18 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: #172033;
-    background-color: #F8FAFC;
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0F172A;
+    background-color: #F4F7FB;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
     max-width: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-jakarta), var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   body {
@@ -29,6 +34,18 @@
     overflow-x: hidden;
     touch-action: manipulation;
   }
+}
+
+/* Subtle Passport & Aviation Dot Grid Background */
+.bg-navy-grid {
+  background-image: radial-gradient(rgba(20, 43, 80, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-navy-glow {
+  background: radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.14), transparent 45%),
+              radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.14), transparent 45%),
+              linear-gradient(135deg, #07101E 0%, #0C1B33 48%, #142B50 100%);
 }
 
 /* Hide scrollbar for clean horizontal swipe/tabs on mobile/tablet */
