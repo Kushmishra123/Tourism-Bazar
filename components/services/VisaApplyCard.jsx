@@ -4,16 +4,17 @@ import { useState } from 'react';
 import { Clock, Calendar, ShieldCheck, ArrowRight, CheckCircle, MessageCircle, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { buildWhatsAppUrl, formatVisaEnquiryMessage } from '@/lib/whatsapp';
 
-export default function VisaApplyCard({ country, visa, isService }) {
+export default function VisaApplyCard({ country, visa, isService, nationality = 'India' }) {
   const [showDocs, setShowDocs] = useState(false);
   const isSpecialService = isService || visa.category === 'service';
 
   const handleApplyNow = () => {
     const serviceNoun = isSpecialService ? 'Clearance / Facilitation Service' : 'Visa';
     const message = formatVisaEnquiryMessage({
+      nationality,
       country: country.name,
       visaType: visa.title,
-      notes: `Hello Horizon Tourism, I would like to inquire/apply for the ${visa.title} (${serviceNoun}) for ${country.name}. Please guide me on specific document verification, fee quote, and turnaround timeline.`
+      notes: `Hello Horizon Tourism, I hold a ${nationality} passport and would like to inquire/apply for the ${visa.title} (${serviceNoun}) for ${country.name}. Please guide me on specific document verification, fee quote, and turnaround timeline.`
     });
     const url = buildWhatsAppUrl(message);
     window.open(url, '_blank', 'noopener,noreferrer');

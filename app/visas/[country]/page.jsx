@@ -1,10 +1,11 @@
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { countries } from '@/data/countries';
 import { buildMetadata } from '@/lib/seo';
-import VisaApplyCard from '@/components/services/VisaApplyCard';
-import { ArrowLeft, Clock, Calendar, CheckCircle2, AlertTriangle, ShieldCheck, HelpCircle } from 'lucide-react';
+import CountryVisaMatrix from '@/components/services/CountryVisaMatrix';
+import { ArrowLeft, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 export async function generateStaticParams() {
   return countries.map((country) => ({
@@ -30,9 +31,6 @@ export default function CountryVisaPage({ params }) {
   if (!country) {
     notFound();
   }
-
-  const regularVisas = country.visas?.filter((v) => v.category !== 'service') || [];
-  const specialServices = country.visas?.filter((v) => v.category === 'service') || [];
 
   return (
     <div className="bg-slate-50 min-h-screen pb-20">
@@ -89,50 +87,9 @@ export default function CountryVisaPage({ params }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Main Content Column (8 cols) */}
           <div className="lg:col-span-8 space-y-8">
-            {/* Section: Available Visa Types */}
-            {regularVisas.length > 0 && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-2xl font-bold text-brand-dark">Available Visa Categories</h2>
-                    <p className="text-xs text-brand-muted">Select the visa category matching your travel intent to apply.</p>
-                  </div>
-                  <span className="text-xs font-bold text-brand-navy bg-slate-200/80 px-2.5 py-1 rounded-full">
-                    {regularVisas.length} {regularVisas.length === 1 ? 'Option' : 'Options'}
-                  </span>
-                </div>
-
-                <div className="space-y-5">
-                  {regularVisas.map((visa) => (
-                    <VisaApplyCard key={visa.id} country={country} visa={visa} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Section: Special Clearances & Facilitation Services */}
-            {specialServices.length > 0 && (
-              <div className="space-y-4 pt-4 border-t border-slate-200">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[11px] font-bold uppercase tracking-wider mb-1">
-                      <span>⚡ Fast-Track Clearances</span>
-                    </div>
-                    <h2 className="text-2xl font-bold text-brand-dark">Special Clearances & Facilitation Services</h2>
-                    <p className="text-xs text-brand-muted">Government registrations, pre-arrival authorizations, border clearances & extensions.</p>
-                  </div>
-                  <span className="text-xs font-bold text-blue-700 bg-blue-100/80 px-2.5 py-1 rounded-full">
-                    {specialServices.length} {specialServices.length === 1 ? 'Service' : 'Services'}
-                  </span>
-                </div>
-
-                <div className="space-y-5">
-                  {specialServices.map((visa) => (
-                    <VisaApplyCard key={visa.id} country={country} visa={visa} isService={true} />
-                  ))}
-                </div>
-              </div>
-            )}
+            <Suspense fallback={<div className="bg-white rounded-2xl p-6 border border-slate-200 text-xs text-slate-500">Loading nationality visa matrix...</div>}>
+              <CountryVisaMatrix country={country} />
+            </Suspense>
 
             {/* General Requirements & Checklists */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">

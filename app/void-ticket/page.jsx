@@ -1,4 +1,5 @@
 import DummyTicketForm from '@/components/forms/DummyTicketForm';
+import VoidTicketServicesGrid from '@/components/services/VoidTicketServicesGrid';
 import { buildMetadata } from '@/lib/seo';
 import { Plane, CheckCircle2, ShieldCheck, Clock, FileCheck2, HelpCircle } from 'lucide-react';
 
@@ -71,6 +72,9 @@ export default function VoidTicketPage() {
             );
           })}
         </div>
+
+        {/* 4 Specialized Void / Return Cancellation / Live Hotel Cards */}
+        <VoidTicketServicesGrid />
 
         {/* Form Container */}
         <div className="max-w-4xl mx-auto">

@@ -7,474 +7,12 @@ export const holidayCategories = [
 ];
 
 export const holidayPackages = [
-  {
-    id: "manali-solang-snow-retreat",
-    slug: "manali-solang-snow-retreat",
-    category: "domestic",
-    title: "Magical Manali & Solang Valley Snow Escape",
-    destination: "Manali, Himachal Pradesh, India",
-    duration: "5 Days / 4 Nights",
-    durationBadge: "4 Nights / 5 Days",
-    startingPrice: "₹9,999",
-    priceDisplay: "From ₹9,999",
-    featured: true,
-    coverImage: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
-    gallery: [
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1571536802807-30451e3955d8?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop"
-    ],
-    overview: "Breathe in the alpine air with our bestselling Manali getaway: snow activities at Solang Valley, hot springs at Vashisht, visits to Hadimba Temple, and scenic Kullu river rafting.",
-    hotelInfo: {
-      manali: "4-Star Riverview / Valley Resort in Old Manali or Log Huts Area (4 Nights)"
-    },
-    inclusions: [
-      "4 Nights accommodation in 4-Star Resort with private balcony",
-      "Daily buffet breakfast & dinner (MAP plan)",
-      "Full-day excursion to Solang Valley & Atal Tunnel (subject to permit)",
-      "Local Manali sightseeing: Hadimba Temple, Vashisht Village, Mall Road",
-      "Day tour to Kullu Valley & Naggar Castle with river rafting assistance",
-      "Private sanitized AC sedan/SUV for transfers & sightseeing"
-    ],
-    exclusions: [
-      "Rohtang Pass NGT green tax permit fees (direct payable)",
-      "Adventure sports activities (paragliding, skiing, zorbing)",
-      "Personal expenses, room heaters, and laundry"
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrive in Manali — Riverside Welcome",
-        description: "Arrive at Bhuntar Airport / Volvo bus stand. Private pickup and transfer to resort. Relax and explore the evening vibe on Mall Road and Tibetan Monastery."
-      },
-      {
-        day: 2,
-        title: "Solang Valley & Atal Tunnel Adventure",
-        description: "Drive towards Solang Valley. Enjoy snow activities, paragliding, or quad biking. Drive through the historic Atal Tunnel into Lahaul Valley (Sissu Waterfall)."
-      },
-      {
-        day: 3,
-        title: "Naggar Castle & Kullu Valley Rafting",
-        description: "Visit historic Naggar Castle overlooking the Beas River, Nicholas Roerich Art Gallery, and stop at Kullu for exhilarating river rafting and shawl weaving factory."
-      },
-      {
-        day: 4,
-        title: "Local Heritage & Hadimba Temple",
-        description: "Explore the ancient wooden Hadimba Devi Temple amidst cedar forests, Manu Temple in Old Manali, and unwind at Vashisht natural sulphur springs."
-      },
-      {
-        day: 5,
-        title: "Departure from Manali",
-        description: "Breakfast with panoramic valley views. Free time for souvenir shopping before transfer to Volvo stand / airport for return journey."
-      }
-    ]
-  },
-  {
-    id: "international-group-tour-dubai-explorer",
-    slug: "international-group-tour-dubai-explorer",
-    category: "international",
-    title: "Dubai Grand Explorer: Desert Safari & Burj Khalifa",
-    destination: "Dubai & Abu Dhabi, UAE",
-    duration: "5 Days / 4 Nights",
-    durationBadge: "4 Nights / 5 Days",
-    startingPrice: "₹24,999",
-    priceDisplay: "From ₹24,999",
-    featured: true,
-    coverImage: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop",
-    gallery: [
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1580674684081-7617fbf3d745?q=80&w=1200&auto=format&fit=crop"
-    ],
-    overview: "Our bestselling tour featuring Dubai's grandest icons: ascending Burj Khalifa 124th floor, thrilling 4x4 desert dune bashing with barbecue dinner, Dubai Marina yacht cruise, and Sheikh Zayed Grand Mosque in Abu Dhabi.",
-    hotelInfo: {
-      dubai: "4-Star Deluxe Hotel in Downtown / Al Barsha with metro connectivity (4 Nights)"
-    },
-    inclusions: [
-      "UAE Tourist Visa with COVID travel medical insurance",
-      "4 Nights accommodation with daily buffet breakfast",
-      "Burj Khalifa 124th/125th floor non-prime admission tickets",
-      "Dubai Mall & Dubai Fountain evening show",
-      "Thrilling 4x4 Desert Safari with dune bashing, camel ride, Tanoura show & BBQ dinner",
-      "Dubai Marina 5-Star Luxury Dhow Cruise with international buffet dinner",
-      "Half-day Dubai city tour with photo stops at Burj Al Arab & Dubai Frame",
-      "Full day guided Abu Dhabi city tour with Sheikh Zayed Grand Mosque visit",
-      "Round-trip airport transfers in luxury group coach"
-    ],
-    exclusions: [
-      "International round-trip flights",
-      "Tourism Dirham fee payable directly at hotel check-in",
-      "Personal expenses and optional activities"
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrive in Dubai — Marina Dhow Cruise Welcome",
-        description: "Arrive at Dubai International Airport (DXB). Group coach transfer to hotel. In the evening, board a traditional wooden dhow cruise along illuminated Dubai Marina skyscrapers with dinner."
-      },
-      {
-        day: 2,
-        title: "Dubai City Tour & Burj Khalifa At The Top",
-        description: "Morning city tour covering Dubai Creek, Gold Souk, Burj Al Arab photo stop, and Atlantis The Palm. Afternoon visit to Dubai Mall and ascend to the 124th floor of Burj Khalifa for breathtaking panoramas."
-      },
-      {
-        day: 3,
-        title: "Desert Safari Extravaganza with BBQ Dinner",
-        description: "Morning at leisure. In the afternoon, pick-up in 4x4 Land Cruisers for thrilling red dune bashing in the Lahbab desert. Enjoy camel riding, sandboarding, falcon photography, and a lavish BBQ dinner with live belly dance and Tanoura shows under the stars."
-      },
-      {
-        day: 4,
-        title: "Abu Dhabi Full Day Capital Tour",
-        description: "Full day excursion to the UAE capital. Visit the breathtaking Sheikh Zayed Grand Mosque, drive along the Corniche, view Emirates Palace and Qasr Al Watan, and photo stop at Ferrari World Abu Dhabi."
-      },
-      {
-        day: 5,
-        title: "Dubai Departure",
-        description: "Breakfast at hotel. Free time for shopping at Deira Gold Souk or Mall of the Emirates before group transfer to Dubai International Airport."
-      }
-    ]
-  },
-  {
-    id: "andaman-havelock-island-getaway",
-    slug: "andaman-havelock-island-getaway",
-    category: "domestic",
-    title: "Exotic Andaman: Port Blair, Havelock & Radhanagar Beach",
-    destination: "Andaman & Nicobar Islands, India",
-    duration: "6 Days / 5 Nights",
-    durationBadge: "5 Nights / 6 Days",
-    startingPrice: "₹18,499",
-    priceDisplay: "From ₹18,499",
-    featured: true,
-    coverImage: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1200&auto=format&fit=crop",
-    gallery: [
-      "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop"
-    ],
-    overview: "Witness turquoise lagoons, white coral beaches, and historical monuments: Cellular Jail Light & Sound show, Makruzz cruise to Havelock Island, and sunset at Asia's best Radhanagar Beach.",
-    hotelInfo: {
-      portBlair: "4-Star Sea-facing Hotel in Port Blair (3 Nights)",
-      havelock: "Luxury Beachfront Cottages in Havelock Island (2 Nights)"
-    },
-    inclusions: [
-      "5 Nights hotel & beachfront resort accommodation",
-      "Daily breakfast at all hotels",
-      "High-speed private catamaran (Makruzz / Nautika) tickets to Havelock",
-      "Cellular Jail visit with evening Light & Sound show tickets",
-      "Excursion to Elephant Beach with complimentary coral snorkeling",
-      "Sunset tour at world-renowned Radhanagar Beach (Beach No. 7)",
-      "All airport, jetty transfers and sightseeing in private AC vehicle"
-    ],
-    exclusions: [
-      "Flight tickets to and from Port Blair (IXZ)",
-      "Scuba diving, Sea Walk, and Jet ski charges",
-      "Camera fees and personal expenses"
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrive in Port Blair — Cellular Jail & Light Show",
-        description: "Arrive at Veer Savarkar Airport (IXZ). Transfer to hotel. In the afternoon, visit the historic Cellular Jail followed by the moving Light & Sound saga of India's freedom struggle."
-      },
-      {
-        day: 2,
-        title: "Private Cruise to Havelock — Radhanagar Sunset",
-        description: "Board luxury cruise to Havelock Island. Check in to beachfront resort. Spend the afternoon at Radhanagar Beach, rated among the best beaches in the world for its powder-white sand and emerald water."
-      },
-      {
-        day: 3,
-        title: "Elephant Beach Snorkeling & Water Sports",
-        description: "Speedboat ride to Elephant Beach. Explore vibrant coral reefs with colorful marine life while snorkeling. Afternoon at leisure for beachside relaxation."
-      },
-      {
-        day: 4,
-        title: "Havelock to Port Blair — Chidiya Tapu Sunset",
-        description: "Morning cruise back to Port Blair. In the evening, drive to Chidiya Tapu (Bird Island) for one of the most stunning sunset vistas in the Andaman Sea."
-      },
-      {
-        day: 5,
-        title: "Ross Island (Netaji Subhash Chandra Bose Island)",
-        description: "Boat excursion to Ross Island, the erstwhile British administrative capital, now draped in majestic banyan roots and deer sanctuaries."
-      },
-      {
-        day: 6,
-        title: "Port Blair Departure",
-        description: "Breakfast at hotel. Private transfer to Port Blair airport for your onward journey with pristine island memories."
-      }
-    ]
-  },
-  {
-    id: "premium-umrah-package",
-    slug: "premium-umrah-package",
-    category: "umrah",
-    title: "15 Days Executive Umrah Package",
-    destination: "Makkah & Madinah, Saudi Arabia",
-    duration: "15 Days / 14 Nights",
-    durationBadge: "14 Nights / 15 Days",
-    startingPrice: "₹74,999",
-    priceDisplay: "From ₹74,999",
-    featured: true,
-    coverImage: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1200&auto=format&fit=crop",
-    gallery: [
-      "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1564769625905-50e93615e769?q=80&w=1200&auto=format&fit=crop",
-    ],
-    overview: "A spiritually enriching Umrah experience designed with comfort, proximity to the Holy Harams, guided Ziyarat tours, and personalized ground assistance.",
-    hotelInfo: {
-      makkah: "5-Star Hotel within 250m of Masjid Al Haram (Clock Tower / Ibrahim Al Khalil road)",
-      madinah: "5-Star Hotel facing the Northern Courtyard of Masjid An Nabawi",
-      roomTypes: "Quad, Triple, Double and Single Sharing options available"
-    },
-    inclusions: [
-      "Umrah E-Visa with comprehensive medical insurance",
-      "7 Nights accommodation in Makkah close to Haram",
-      "7 Nights accommodation in Madinah close to Prophet's Mosque",
-      "Daily buffet breakfast & dinner (international / Indian cuisine)",
-      "Dedicated air-conditioned VIP coach transfers throughout the journey",
-      "Historical guided Ziyarat tours in Makkah (Jabal Al-Noor, Mina, Arafat, Muzdalifah)",
-      "Guided Ziyarat tours in Madinah (Masjid Quba, Mount Uhud, Seven Mosques)",
-      "Complimentary 5 Litre Zamzam water can per pilgrim (subject to airport clearance)",
-      "24/7 dedicated multi-lingual tour manager and spiritual guide assistance"
-    ],
-    exclusions: [
-      "Round-trip international flight tickets (can be arranged upon request)",
-      "Expenses of personal nature like laundry, calls, room service",
-      "Any additional private vehicle hiring outside standard itinerary",
-      "Excess baggage charges levied by airlines"
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrival in Jeddah & Transfer to Makkah",
-        description: "Arrive at King Abdulaziz International Airport (Jeddah). Meet & greet by our representative. Transfer by luxury AC coach to your Makkah hotel. Check-in, relax, and proceed under group guidance to perform Umrah at Masjid Al Haram."
-      },
-      {
-        day: 2,
-        title: "Ibadah & Rest in Makkah",
-        description: "Day dedicated to personal prayers, recitation, and Tawaf in the blessed precincts of the Grand Mosque."
-      },
-      {
-        day: 3,
-        title: "Guided Makkah Ziyarat Tour",
-        description: "Early morning departure for historical Ziyarat: visit Jabal Al-Noor (Cave of Hira), Cave of Thawr, Mina, Muzdalifah, and the plains of Mount Arafat with spiritual commentary."
-      },
-      {
-        day: 4,
-        title: "Personal Prayers & Optional Second Umrah",
-        description: "Free day for Ibadah. Pilgrims wishing to perform an additional Umrah can visit Masjid Aisha (Al Taneem) with group transport."
-      },
-      {
-        day: 5,
-        title: "Full Day Ibadah in Masjid Al Haram",
-        description: "Engage in prayers and reflect at the holy Kaaba. Group dinner in the evening."
-      },
-      {
-        day: 6,
-        title: "Shopping & Spiritual Reflection",
-        description: "Explore traditional Makkah markets for dates, prayer mats, and Islamic artifacts. Continue daily prayers in the Haram."
-      },
-      {
-        day: 7,
-        title: "Tawaf Al-Wada & Transfer to Madinah Al Munawwarah",
-        description: "Perform farewell Tawaf (Tawaf Al-Wada). Board the high-speed Haramain Express Train or VIP coach to the peaceful city of Madinah. Check-in to your hotel near the Prophet's Mosque."
-      },
-      {
-        day: 8,
-        title: "Salam to the Prophet (PBUH) & Rawdah Sharif",
-        description: "Offer prayers at Masjid An Nabawi. Guided assistance for entering the blessed Rawdah Al-Sharifah (via official Nusuk appointment)."
-      },
-      {
-        day: 9,
-        title: "Madinah Ziyarat Tour",
-        description: "Visit Masjid Quba (first mosque in Islam), Mount Uhud and martyrs' cemetery, Masjid Al Qiblatain, and the Seven Mosques of Khandaq."
-      },
-      {
-        day: 10,
-        title: "Dates Market & Spiritual Discourses",
-        description: "Visit the renowned Madinah central dates market. Evening spiritual session on the Seerah of Prophet Muhammad (PBUH)."
-      },
-      {
-        day: 11,
-        title: "Reflective Ibadah in Madinah",
-        description: "Spend tranquil moments inside Masjid An Nabawi, soaking in the serene spiritual atmosphere of Madinah."
-      },
-      {
-        day: 12,
-        title: "Community Prayers & Free Time",
-        description: "Free day for personal Quran recitation, Tahajjud, and quiet contemplation."
-      },
-      {
-        day: 13,
-        title: "Visits to Local Islamic Landmarks",
-        description: "Optional visit to the International Fair and Museum of the Prophet's Biography and Islamic Civilization near the Haram."
-      },
-      {
-        day: 14,
-        title: "Final Prayers & Packing",
-        description: "Offer farewell Salam at the Prophet's Mosque. Receive packed 5L Zamzam cans and prepare for departure."
-      },
-      {
-        day: 15,
-        title: "Departure from Madinah or Jeddah Airport",
-        description: "Check-out and transfer to Prince Mohammad bin Abdulaziz Airport (Madinah) or King Abdulaziz Airport (Jeddah) for your return flight home."
-      }
-    ]
-  },
-  {
-    id: "vietnam-highlights-tour",
-    slug: "vietnam-highlights-tour",
-    category: "international",
-    title: "Enchanting Vietnam: Hanoi, Halong Bay & Da Nang",
-    destination: "Hanoi, Halong Bay & Da Nang, Vietnam",
-    duration: "7 Days / 6 Nights",
-    durationBadge: "6 Nights / 7 Days",
-    startingPrice: "₹28,999",
-    priceDisplay: "From ₹28,999",
-    featured: true,
-    coverImage: "https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1200&auto=format&fit=crop",
-    gallery: [
-      "https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1557160854-e1e89fdd3286?q=80&w=1200&auto=format&fit=crop"
-    ],
-    overview: "Discover Vietnam's greatest wonders: Hanoi's historic French quarter, an overnight cruise across emerald Halong Bay karsts, and the iconic Golden Bridge held by giant stone hands in Da Nang.",
-    hotelInfo: {
-      hanoi: "4-Star Hotel in Hanoi French Quarter / Old Quarter (2 Nights)",
-      halongBay: "Luxury 5-Star Overnight Cruise with private oceanview balcony cabin (1 Night)",
-      daNang: "4-Star Beachfront Hotel near My Khe Beach (3 Nights)"
-    },
-    inclusions: [
-      "Vietnam E-Visa processing assistance",
-      "6 Nights hand-picked premium hotel and cruise accommodation",
-      "Overnight luxury Halong Bay cruise with full board meals on board",
-      "Daily international breakfast at hotels",
-      "Private air-conditioned airport and sightseeing transfers",
-      "Round-trip Ba Na Hills cable car ticket & Golden Bridge access",
-      "Guided Hanoi city tour with entrance fees",
-      "Traditional Vietnamese water puppet theater show ticket",
-      "English-speaking licensed local tour guide"
-    ],
-    exclusions: [
-      "International flights to Hanoi and from Da Nang",
-      "Domestic flight from Hanoi to Da Nang (can be added seamlessly)",
-      "Personal travel insurance",
-      "Discretionary tips for guides and cruise crew"
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrive in Hanoi — Charming Capital Welcome",
-        description: "Arrive at Noi Bai International Airport (HAN). Private transfer to your hotel. Evening cycloride through the bustling 36 Guilds of Hanoi Old Quarter followed by an authentic Vietnamese dinner."
-      },
-      {
-        day: 2,
-        title: "Hanoi City Discovery & Water Puppetry",
-        description: "Visit Ho Chi Minh Mausoleum, One Pillar Pagoda, Temple of Literature, and tranquil Hoan Kiem Lake. In the evening, watch the traditional Thang Long Water Puppet Show."
-      },
-      {
-        day: 3,
-        title: "Hanoi to Halong Bay — Luxury Overnight Cruise",
-        description: "Scenic drive through the Red River Delta to Halong Bay. Board your 5-star cruise vessel. Savor a gourmet seafood lunch while sailing past thousand limestone islets. Enjoy kayaking into hidden caves, swimming, and an evening sunset party on the sundeck."
-      },
-      {
-        day: 4,
-        title: "Halong Bay Sunrise, Fly to Da Nang",
-        description: "Greet the morning with Tai Chi on the sun deck. Explore the awe-inspiring Sung Sot (Surprise) Cave. Disembark cruise and transfer to Hanoi airport for a short flight to coastal Da Nang. Check in to beachfront resort."
-      },
-      {
-        day: 5,
-        title: "Sun World Ba Na Hills & Iconic Golden Bridge",
-        description: "Ascend the world-record cable car to Ba Na Hills. Walk across the world-famous Golden Bridge held aloft by two giant mossy stone hands. Explore French Village, Fantasy Park, and Linh Ung Pagoda."
-      },
-      {
-        day: 6,
-        title: "Hoi An Ancient Lantern Town Tour",
-        description: "Afternoon excursion to UNESCO World Heritage town of Hoi An. Stroll through pedestrian lanes lined with Japanese Covered Bridge, Chinese assembly halls, and thousands of glowing silk lanterns. Enjoy a lantern boat ride on the Thu Bon River."
-      },
-      {
-        day: 7,
-        title: "Da Nang Departure",
-        description: "Breakfast at leisure overlooking My Khe Beach. Last-minute souvenir shopping at Han Market. Private airport transfer for your departure flight."
-      }
-    ]
-  },
-  {
-    id: "thailand-bangkok-phuket-paradise",
-    slug: "thailand-bangkok-phuket-paradise",
-    category: "international",
-    title: "Best of Thailand: Phuket Island & Bangkok City",
-    destination: "Phuket & Bangkok, Thailand",
-    duration: "6 Days / 5 Nights",
-    durationBadge: "5 Nights / 6 Days",
-    startingPrice: "₹22,499",
-    priceDisplay: "From ₹22,499",
-    featured: true,
-    coverImage: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1200&auto=format&fit=crop",
-    gallery: [
-      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?q=80&w=1200&auto=format&fit=crop"
-    ],
-    overview: "Experience Thailand's quintessential double attraction: sun-kissed Andaman island beaches and Phi Phi speedboat excursion in Phuket, combined with dazzling temples and modern shopping in Bangkok.",
-    hotelInfo: {
-      phuket: "4-Star Resort near Patong Beach or Karon Beach (3 Nights)",
-      bangkok: "4-Star Hotel in Sukhumvit / Pratunam central district (2 Nights)"
-    },
-    inclusions: [
-      "Thailand Tourist Visa / VoA documentation assistance",
-      "3 Nights hotel stay in Phuket with breakfast",
-      "2 Nights hotel stay in Bangkok with breakfast",
-      "Full day Phi Phi Island tour by speedboat with buffet lunch & snorkeling gear",
-      "Phuket City & Big Buddha viewpoint orientation tour",
-      "Bangkok Temple City Tour (Wat Traimit Golden Buddha & Wat Pho)",
-      "Chao Phraya luxury dinner cruise with live entertainment",
-      "All airport and sightseeing transfers in private AC vehicles"
-    ],
-    exclusions: [
-      "International airfare and domestic Phuket-Bangkok flights",
-      "National Park entry fees (payable directly at islands)",
-      "Personal water sports (parasailing, jet ski)",
-      "Meals not explicitly mentioned in the inclusions"
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrive in Phuket — Tropical Island Welcome",
-        description: "Arrive at Phuket International Airport (HKT). Warm meet and greet by our team and transfer to your beachfront resort. Evening at leisure to explore Bangla Road or relax at Patong Beach."
-      },
-      {
-        day: 2,
-        title: "Phi Phi Islands & Maya Bay by Speedboat",
-        description: "Full-day excursion by speedboat across the Andaman Sea. Visit Maya Bay (famed by The Beach movie), Viking Cave, Monkey Beach, and turquoise waters of Pileh Lagoon. Enjoy snorkeling among tropical marine life and a beachfront buffet lunch."
-      },
-      {
-        day: 3,
-        title: "Phuket Viewpoints & Big Buddha Tour",
-        description: "Visit the iconic 45-meter marble Big Buddha perched atop Nakkerd Hill with panoramic 360-degree island views. Continue to Wat Chalong temple and historic Old Phuket Town with Sino-Portuguese architecture."
-      },
-      {
-        day: 4,
-        title: "Phuket to Bangkok — Chao Phraya Dinner Cruise",
-        description: "Transfer to Phuket airport and fly to Bangkok. Check in to your central Bangkok hotel. In the evening, board a luxury dinner cruise on the Chao Phraya River, admiring illuminated views of Wat Arun and the Grand Palace."
-      },
-      {
-        day: 5,
-        title: "Bangkok Temples & Shopping Extravaganza",
-        description: "Morning guided tour of Wat Traimit (Golden Buddha) and Wat Benchamabophit (Marble Temple). Spend the afternoon shopping at ICONSIAM, Platinum Fashion Mall, or CentralWorld."
-      },
-      {
-        day: 6,
-        title: "Bangkok Departure",
-        description: "Free morning for last-minute shopping. Private transfer to Suvarnabhumi or Don Mueang Airport for your onward flight."
-      }
-    ]
-  },
+  // ================= DOMESTIC TOUR PACKAGES (7) =================
   {
     id: "kashmir-paradise-on-earth",
     slug: "kashmir-paradise-on-earth",
     category: "domestic",
-    title: "Heaven on Earth: Srinagar, Gulmarg & Pahalgam",
+    title: "Kashmir Package: Srinagar, Gulmarg & Pahalgam",
     destination: "Kashmir, India",
     duration: "6 Days / 5 Nights",
     durationBadge: "5 Nights / 6 Days",
@@ -489,63 +27,81 @@ export const holidayPackages = [
     ],
     overview: "Immerse yourself in Kashmir's timeless valleys: staying in handcrafted Dal Lake houseboats, riding the Gulmarg Gondola over snow peaks, and strolling along the Lidder River in Pahalgam.",
     hotelInfo: {
-      srinagar: "Super Deluxe Handcrafted Houseboat on Dal Lake (1 Night) + 4-Star Hotel (2 Nights)",
+      srinagar: "Super Deluxe Houseboat on Dal Lake (1 Night) + 4-Star Hotel (2 Nights)",
       pahalgam: "4-Star Riverview Resort along the Lidder River (1 Night)",
       gulmarg: "Premium Boutique Mountain Resort (1 Night)"
     },
     inclusions: [
       "5 Nights premium accommodation (Houseboat + Hotels)",
       "Daily breakfast and dinner (MAP meal plan)",
-      "Complimentary 1-hour Shikara ride on Dal Lake visiting floating gardens",
-      "Full day excursion to Gulmarg with Gondola Phase 1 booking guidance",
-      "Full day excursion to Pahalgam with Betaab Valley and Aru Valley visits",
-      "Srinagar Mughal Gardens tour (Nishat Bagh, Shalimar Bagh, Chashme Shahi)",
-      "Dedicated private sanitized vehicle (Innova / Ertiga / Tempo) for entire tour"
+      "Complimentary 1-hour Shikara ride on Dal Lake",
+      "Excursions to Gulmarg Gondola, Betaab Valley & Aru Valley",
+      "Srinagar Mughal Gardens tour (Nishat Bagh & Shalimar Bagh)",
+      "Dedicated private sanitized vehicle for entire tour"
     ],
     exclusions: [
       "Airfare to and from Srinagar",
-      "Gondola cable car tickets Phase 2 (subject to weather/direct booking)",
-      "Pony / horse riding, ATV or snow sledging activities",
-      "Union vehicle charges in Pahalgam (Aru/Chandanwari) as per local regulation"
+      "Gondola cable car tickets & pony rides",
+      "Union vehicle charges in Pahalgam"
     ],
     itinerary: [
-      {
-        day: 1,
-        title: "Arrive in Srinagar — Dal Lake Houseboat Experience",
-        description: "Arrive at Srinagar Sheikh ul-Alam Airport. Warm Kashmiri welcome and transfer to a luxury handcrafted houseboat on Dal Lake. Enjoy a serene sunset Shikara ride across the lotus gardens and floating flower markets."
-      },
-      {
-        day: 2,
-        title: "Srinagar to Gulmarg — Meadow of Flowers",
-        description: "Drive through scenic pine-fringed routes to Gulmarg (2,730m). Witness snow-clad Himalayan ranges. Experience the famous Gulmarg Gondola (one of the world's highest cable cars). Check into your mountain resort."
-      },
-      {
-        day: 3,
-        title: "Gulmarg to Pahalgam — Valley of Shepherds",
-        description: "Descend towards Pahalgam via Pampore saffron fields and Awantipora ruins. Drive along the roaring Lidder River. Enjoy the evening riverside breeze and Kashmiri Kahwa tea."
-      },
-      {
-        day: 4,
-        title: "Pahalgam Valley Exploration (Betaab & Aru Valley)",
-        description: "Explore the breathtaking meadows of Betaab Valley (named after the Bollywood classic) and picturesque Aru Valley surrounded by pine forests. Later afternoon return drive to Srinagar."
-      },
-      {
-        day: 5,
-        title: "Srinagar Mughal Gardens & Shankaracharya Temple",
-        description: "Visit historic Mughal pleasure gardens built by Emperor Jahangir: Shalimar Bagh, Nishat Bagh, and Cheshma Shahi. Visit the ancient hilltop Shankaracharya Temple for panoramic views of Srinagar city."
-      },
-      {
-        day: 6,
-        title: "Departure from Srinagar",
-        description: "Enjoy breakfast overlooking the snow peaks. Transfer to Srinagar airport for your return flight with unforgettable memories of Kashmir."
-      }
+      { day: 1, title: "Arrive in Srinagar — Dal Lake Houseboat", description: "Pickup from Srinagar Airport, check in to Dal Lake houseboat and enjoy an evening Shikara ride." },
+      { day: 2, title: "Srinagar to Gulmarg — Meadow of Flowers", description: "Scenic drive to Gulmarg with optional Gondola Phase 1 & 2 cable car ride." },
+      { day: 3, title: "Gulmarg to Pahalgam — Valley of Shepherds", description: "Drive via Pampore saffron fields and Awantipora ruins to riverside Pahalgam." },
+      { day: 4, title: "Pahalgam Exploration — Betaab & Aru Valley", description: "Visit Betaab Valley, Aru Valley, and return to Srinagar by evening." },
+      { day: 5, title: "Srinagar Mughal Gardens & Shankaracharya", description: "Tour Nishat Bagh, Shalimar Bagh, Cheshma Shahi, and hilltop Shankaracharya Temple." },
+      { day: 6, title: "Departure from Srinagar", description: "Breakfast and private airport drop for onward flight." }
+    ]
+  },
+  {
+    id: "manali-solang-snow-retreat",
+    slug: "manali-solang-snow-retreat",
+    category: "domestic",
+    title: "Shimla – Manali Snow & Valley Retreat",
+    destination: "Shimla & Manali, Himachal Pradesh",
+    duration: "6 Days / 5 Nights",
+    durationBadge: "5 Nights / 6 Days",
+    startingPrice: "₹12,999",
+    priceDisplay: "From ₹12,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1571536802807-30451e3955d8?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Experience Shimla's colonial Ridge and Kufri snow slopes combined with Manali's Solang Valley, Atal Tunnel, Hadimba Temple, and scenic Kullu river rafting.",
+    hotelInfo: {
+      shimla: "4-Star Heritage Ridge Hotel in Shimla (2 Nights)",
+      manali: "4-Star Riverview Resort in Manali (3 Nights)"
+    },
+    inclusions: [
+      "5 Nights hotel accommodation in Shimla & Manali",
+      "Daily buffet breakfast & dinner (MAP plan)",
+      "Kufri adventure slopes & Shimla Mall Road tour",
+      "Solang Valley & Atal Tunnel snow excursion",
+      "Hadimba Temple, Vashisht Springs & Kullu Valley sightseeing",
+      "Private AC cab transfers from Chandigarh / Delhi"
+    ],
+    exclusions: [
+      "Rohtang Pass NGT permit fees",
+      "Adventure activities (skiing, paragliding, rafting)",
+      "Personal expenses and room heaters"
+    ],
+    itinerary: [
+      { day: 1, title: "Delhi / Chandigarh to Shimla", description: "Private pickup and scenic mountain drive to Shimla. Evening stroll on Mall Road & The Ridge." },
+      { day: 2, title: "Kufri Excursion & Jakhoo Temple", description: "Visit Kufri Himalayan Nature Park, Mashobra, and Christ Church." },
+      { day: 3, title: "Shimla to Manali via Kullu Valley", description: "Scenic drive along the Beas River with stopover at Pandoh Dam & Kullu shawl factories." },
+      { day: 4, title: "Solang Valley & Atal Tunnel", description: "Full-day snow excursion to Solang Valley and Sissu through Atal Tunnel." },
+      { day: 5, title: "Manali Heritage & Old Manali", description: "Visit Hadimba Devi Temple, Vashisht hot springs, and Tibetan Monastery." },
+      { day: 6, title: "Manali Departure", description: "Breakfast and return drive to Chandigarh / Delhi." }
     ]
   },
   {
     id: "vibrant-goa-beach-getaway",
     slug: "vibrant-goa-beach-getaway",
     category: "domestic",
-    title: "Sunkissed Goa: Beaches, Heritage & Sunset Cruise",
+    title: "Goa: Beaches, Heritage & Sunset Cruise",
     destination: "Goa, India",
     duration: "4 Days / 3 Nights",
     durationBadge: "3 Nights / 4 Days",
@@ -555,47 +111,592 @@ export const holidayPackages = [
     coverImage: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=1200&auto=format&fit=crop",
     gallery: [
       "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1587922546307-776227941871?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1200&auto=format&fit=crop"
     ],
-    overview: "Relax on golden sands, experience Portuguese colonial heritage in Old Goa, sample delicious coastal seafood shacks, and cruise the Mandovi River at sunset.",
+    overview: "Relax on golden sands, explore Portuguese colonial heritage in Old Goa, sample coastal shacks, and cruise the Mandovi River at sunset.",
     hotelInfo: {
-      goa: "4-Star Beachside Resort with swimming pool in North Goa (Calangute / Candolim)"
+      goa: "4-Star Beachside Resort with pool in North Goa (3 Nights)"
     },
     inclusions: [
       "3 Nights resort stay with swimming pool access",
       "Daily breakfast at the resort",
-      "North Goa beach tour (Calangute, Baga, Anjuna, Aguada Fort)",
-      "South Goa heritage tour (Basilica of Bom Jesus, Se Cathedral, Miramar Beach)",
-      "Evening 1-hour Mandovi River sunset cruise with Goan folk dance performances",
-      "Airport / Railway station pickup and drop by AC vehicle"
+      "North Goa beach tour (Calangute, Baga, Anjuna, Fort Aguada)",
+      "South Goa heritage tour (Basilica of Bom Jesus & Miramar)",
+      "Airport / Railway station transfers by AC vehicle"
     ],
     exclusions: [
       "Flight or train tickets to Goa",
-      "Water sports charges at beaches",
-      "Personal expenses, drinks, and lunch/dinner"
+      "Water sports charges and personal expenses"
     ],
     itinerary: [
-      {
-        day: 1,
-        title: "Arrival in Goa & Beachside Relaxation",
-        description: "Arrive at Dabolim (GOI) or Manohar Mopa (GOX) airport. Transfer to your beachside resort. Spend the afternoon lounging by the pool or enjoying sunset cocktails by the beach."
-      },
-      {
-        day: 2,
-        title: "North Goa Sightseeing & Vibrant Shacks",
-        description: "Visit historic 17th-century Fort Aguada and its lighthouse. Explore lively Calangute and Baga beaches, followed by panoramic cliffside views at Anjuna and Chapora Fort."
-      },
-      {
-        day: 3,
-        title: "Old Goa Heritage & Mandovi Sunset Cruise",
-        description: "Discover UNESCO World Heritage churches in Old Goa: Basilica of Bom Jesus and Se Cathedral. Explore the vibrant Latin Quarter of Fontainhas in Panaji. Evening sunset cruise on Mandovi River with Goan folk music."
-      },
-      {
-        day: 4,
-        title: "Goa Departure",
-        description: "Breakfast at the resort. Time for souvenir shopping of cashews and spices before your private transfer to the airport."
-      }
+      { day: 1, title: "Arrival in Goa", description: "Pickup from GOI/GOX airport and transfer to beachside resort." },
+      { day: 2, title: "North Goa Beaches & Forts", description: "Explore Fort Aguada, Calangute, Baga, and Anjuna cliffside views." },
+      { day: 3, title: "Old Goa Heritage & Sunset Cruise", description: "Tour UNESCO churches in Old Goa and Fontainhas Latin Quarter." },
+      { day: 4, title: "Goa Departure", description: "Breakfast and drop-off at Goa airport / station." }
+    ]
+  },
+  {
+    id: "kerala-backwaters-munnar",
+    slug: "kerala-backwaters-munnar",
+    category: "domestic",
+    title: "Kerala: Munnar Hills, Thekkady & Alleppey Houseboat",
+    destination: "Kerala, India",
+    duration: "5 Days / 4 Nights",
+    durationBadge: "4 Nights / 5 Days",
+    startingPrice: "₹14,999",
+    priceDisplay: "From ₹14,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Cruise emerald backwaters on a private Alleppey houseboat, walk through misty tea plantations in Munnar, and spot wildlife around Periyar Lake in Thekkady.",
+    hotelInfo: {
+      munnar: "4-Star Tea Estate Valley Resort (2 Nights)",
+      thekkady: "4-Star Spice Garden Resort (1 Night)",
+      alleppey: "Private Deluxe Air-Conditioned Houseboat (1 Night)"
+    },
+    inclusions: [
+      "4 Nights accommodation across Munnar, Thekkady & Houseboat",
+      "Daily breakfast + all traditional Kerala meals on Houseboat",
+      "Munnar Tea Museum, Eravikulam Park & Mattupetty Dam tour",
+      "Thekkady Periyar wildlife sanctuary & spice plantation visit",
+      "Private AC sedan/SUV from Cochin Airport (COK)"
+    ],
+    exclusions: [
+      "Flights to/from Cochin",
+      "Kathakali show & Periyar boat tickets"
+    ],
+    itinerary: [
+      { day: 1, title: "Cochin to Munnar — Waterfalls & Tea Gardens", description: "Pickup from Cochin Airport and drive through Cheeyappara waterfalls to Munnar." },
+      { day: 2, title: "Munnar Sightseeing", description: "Visit Eravikulam National Park, Tea Museum, Mattupetty Dam, and Echo Point." },
+      { day: 3, title: "Munnar to Thekkady", description: "Scenic drive to Periyar Wildlife Sanctuary with optional boat safari and spice tour." },
+      { day: 4, title: "Thekkady to Alleppey Backwater Houseboat", description: "Board private houseboat for scenic backwater cruise through palm-fringed canals." },
+      { day: 5, title: "Alleppey to Cochin Departure", description: "Disembark after breakfast and transfer to Cochin Airport." }
+    ]
+  },
+  {
+    id: "mussoorie-nainital-hills",
+    slug: "mussoorie-nainital-hills",
+    category: "domestic",
+    title: "Mussoorie – Nainital Himalayan Lakes & Hills",
+    destination: "Mussoorie & Nainital, Uttarakhand",
+    duration: "6 Days / 5 Nights",
+    durationBadge: "5 Nights / 6 Days",
+    startingPrice: "₹13,499",
+    priceDisplay: "From ₹13,499",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Explore the Queen of Hills in Mussoorie and the Lake District of India in Nainital—covering Kempty Falls, Lal Tibba, Naini Lake boating, and Bhimtal.",
+    hotelInfo: {
+      mussoorie: "4-Star Valley View Hotel near Mall Road (2 Nights)",
+      nainital: "4-Star Lakeview Resort in Nainital (3 Nights)"
+    },
+    inclusions: [
+      "5 Nights hill-station accommodation with breakfast & dinner",
+      "Mussoorie sightseeing: Kempty Falls, Gun Hill & Company Garden",
+      "Nainital Lake tour: Naini Lake, Naina Devi Temple, Snow View Point",
+      "Bhimtal & Sattal excursion",
+      "Private AC vehicle throughout from Delhi"
+    ],
+    exclusions: [
+      "Ropeway / boating tickets and entry fees",
+      "Personal expenses"
+    ],
+    itinerary: [
+      { day: 1, title: "Delhi to Mussoorie", description: "Pickup from Delhi and drive to Mussoorie. Evening stroll along Camel's Back Road." },
+      { day: 2, title: "Mussoorie Sightseeing", description: "Explore Kempty Falls, Company Garden, and Lal Tibba scenic viewpoint." },
+      { day: 3, title: "Mussoorie to Nainital", description: "Scenic drive across Uttarakhand foothills to Nainital." },
+      { day: 4, title: "Nainital Lake Tour", description: "Enjoy Naini Lake boating, Naina Devi Temple, Tiffin Top, and Mall Road." },
+      { day: 5, title: "Bhimtal, Naukuchiatal & Sattal", description: "Day excursion around Kumaon's pristine emerald lakes." },
+      { day: 6, title: "Nainital to Delhi Departure", description: "Breakfast and return transfer to Delhi." }
+    ]
+  },
+  {
+    id: "andaman-havelock-island-getaway",
+    slug: "andaman-havelock-island-getaway",
+    category: "domestic",
+    title: "Andaman & Nicobar Islands: Havelock & Port Blair",
+    destination: "Andaman & Nicobar Islands, India",
+    duration: "6 Days / 5 Nights",
+    durationBadge: "5 Nights / 6 Days",
+    startingPrice: "₹18,499",
+    priceDisplay: "From ₹18,499",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Witness turquoise lagoons and white coral beaches: Cellular Jail Light & Sound show, Makruzz cruise to Havelock Island, and sunset at Radhanagar Beach.",
+    hotelInfo: {
+      portBlair: "4-Star Sea-facing Hotel in Port Blair (3 Nights)",
+      havelock: "Luxury Beachfront Cottages in Havelock Island (2 Nights)"
+    },
+    inclusions: [
+      "5 Nights hotel & beachfront resort stay with breakfast",
+      "High-speed private catamaran (Makruzz / Nautika) ferry tickets",
+      "Cellular Jail Light & Sound show tickets",
+      "Elephant Beach excursion & Radhanagar Beach sunset tour",
+      "Private AC airport & jetty transfers"
+    ],
+    exclusions: [
+      "Flight tickets to Port Blair (IXZ)",
+      "Scuba diving and motorized water sports"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Port Blair — Cellular Jail", description: "Pickup from airport and attend evening Cellular Jail Light & Sound show." },
+      { day: 2, title: "Cruise to Havelock — Radhanagar Beach", description: "Morning ferry to Havelock and sunset at world-famous Radhanagar Beach." },
+      { day: 3, title: "Elephant Beach Coral Reefs", description: "Speedboat excursion to Elephant Beach for coral viewing & snorkeling." },
+      { day: 4, title: "Return to Port Blair — Chidiya Tapu", description: "Cruise back to Port Blair and watch sunset at Chidiya Tapu." },
+      { day: 5, title: "Ross Island Tour", description: "Explore heritage ruins and deer sanctuaries on Ross Island." },
+      { day: 6, title: "Port Blair Departure", description: "Airport transfer for onward flight." }
+    ]
+  },
+  {
+    id: "sikkim-gangtok-lachung",
+    slug: "sikkim-gangtok-lachung",
+    category: "domestic",
+    title: "Sikkim: Gangtok, Tsomgo Lake & Lachung Valley",
+    destination: "Gangtok & North Sikkim, India",
+    duration: "5 Days / 4 Nights",
+    durationBadge: "4 Nights / 5 Days",
+    startingPrice: "₹15,499",
+    priceDisplay: "From ₹15,499",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Discover Eastern Himalayas: vibrant MG Marg in Gangtok, frozen alpine Tsomgo Lake, Baba Mandir, and snow-draped Yumthang Valley.",
+    hotelInfo: {
+      gangtok: "4-Star Boutique Mountain Hotel near MG Marg (4 Nights)"
+    },
+    inclusions: [
+      "4 Nights accommodation in Gangtok with daily breakfast",
+      "Tsomgo Lake & Baba Harbhajan Singh Mandir excursion with permits",
+      "Gangtok local tour: Rumtek Monastery, Tashi View Point & Ropeway",
+      "All transfers from Bagdogra Airport (IXB) / NJP Station"
+    ],
+    exclusions: [
+      "Flights / train tickets to Bagdogra / NJP",
+      "Nathula Pass special border permit (optional direct payable)"
+    ],
+    itinerary: [
+      { day: 1, title: "Bagdogra / NJP to Gangtok", description: "Scenic Teesta River valley drive to Gangtok." },
+      { day: 2, title: "Tsomgo Lake & Baba Mandir", description: "Excursion to glacial Tsomgo Lake (12,310 ft) & sacred Baba Mandir." },
+      { day: 3, title: "Gangtok Monasteries & Tashi View Point", description: "Visit Rumtek Monastery, Ganesh Tok, and Namgyal Institute of Tibetology." },
+      { day: 4, title: "Leisure & MG Marg Shopping", description: "Explore Tibetan crafts, organic teas, and vibrant cafes on MG Marg." },
+      { day: 5, title: "Gangtok to Bagdogra Departure", description: "Morning breakfast and transfer back to IXB / NJP." }
+    ]
+  },
+
+  // ================= INTERNATIONAL TOUR PACKAGES (8) =================
+  {
+    id: "international-group-tour-dubai-explorer",
+    slug: "international-group-tour-dubai-explorer",
+    category: "international",
+    title: "Dubai – UAE: Desert Safari & Burj Khalifa",
+    destination: "Dubai & Abu Dhabi, UAE",
+    duration: "5 Days / 4 Nights",
+    durationBadge: "4 Nights / 5 Days",
+    startingPrice: "₹24,999",
+    priceDisplay: "From ₹24,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Our bestselling tour featuring Burj Khalifa 124th floor, 4x4 Desert Safari with BBQ dinner, Dubai Marina Dhow Cruise, and Abu Dhabi Grand Mosque.",
+    hotelInfo: {
+      dubai: "4-Star Deluxe Hotel in Downtown / Al Barsha (4 Nights)"
+    },
+    inclusions: [
+      "UAE Tourist Visa assistance with travel medical insurance",
+      "4 Nights accommodation with daily buffet breakfast",
+      "Burj Khalifa 124th floor tickets & Dubai Fountain show",
+      "4x4 Desert Safari with dune bashing & BBQ dinner",
+      "Dubai Marina Dhow Cruise & Abu Dhabi city tour",
+      "Round-trip airport transfers in luxury coach"
+    ],
+    exclusions: [
+      "International round-trip flights",
+      "Tourism Dirham fee payable at hotel check-in"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Dubai — Marina Dhow Cruise", description: "Airport pickup and evening dinner cruise at Dubai Marina." },
+      { day: 2, title: "Dubai City Tour & Burj Khalifa", description: "Half-day city orientation + Burj Khalifa At The Top." },
+      { day: 3, title: "Desert Safari Extravaganza", description: "Afternoon 4x4 dune bashing, camel ride & BBQ dinner." },
+      { day: 4, title: "Abu Dhabi Capital Tour", description: "Visit Sheikh Zayed Grand Mosque & Corniche." },
+      { day: 5, title: "Dubai Departure", description: "Transfer to Dubai International Airport." }
+    ]
+  },
+  {
+    id: "thailand-bangkok-phuket-paradise",
+    slug: "thailand-bangkok-phuket-paradise",
+    category: "international",
+    title: "Thailand: Phuket Island & Bangkok City",
+    destination: "Phuket & Bangkok, Thailand",
+    duration: "6 Days / 5 Nights",
+    durationBadge: "5 Nights / 6 Days",
+    startingPrice: "₹22,499",
+    priceDisplay: "From ₹22,499",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Andaman island beaches and Phi Phi speedboat excursion in Phuket combined with dazzling temples and river cruises in Bangkok.",
+    hotelInfo: {
+      phuket: "4-Star Resort near Patong / Karon Beach (3 Nights)",
+      bangkok: "4-Star Hotel in Sukhumvit / Pratunam (2 Nights)"
+    },
+    inclusions: [
+      "Thailand E-Visa / Arrival Card documentation support",
+      "5 Nights accommodation with daily breakfast",
+      "Full day Phi Phi Island tour by speedboat with lunch",
+      "Bangkok Temple City Tour & Chao Phraya Dinner Cruise",
+      "All airport and sightseeing transfers"
+    ],
+    exclusions: [
+      "International & domestic Phuket-Bangkok flights",
+      "National Park entry fees"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Phuket", description: "Airport pickup and transfer to Patong beachfront resort." },
+      { day: 2, title: "Phi Phi Islands by Speedboat", description: "Visit Maya Bay, Pileh Lagoon, and enjoy snorkeling." },
+      { day: 3, title: "Phuket City & Big Buddha", description: "Explore Big Buddha, Wat Chalong, and Old Phuket Town." },
+      { day: 4, title: "Fly to Bangkok — Chao Phraya Cruise", description: "Check in to Bangkok hotel and enjoy dinner cruise." },
+      { day: 5, title: "Bangkok Temples & Shopping", description: "Visit Golden Buddha & Marble Temple + shopping malls." },
+      { day: 6, title: "Bangkok Departure", description: "Transfer to BKK/DMK airport." }
+    ]
+  },
+  {
+    id: "vietnam-highlights-tour",
+    slug: "vietnam-highlights-tour",
+    category: "international",
+    title: "Vietnam: Hanoi, Halong Bay & Da Nang",
+    destination: "Hanoi, Halong Bay & Da Nang, Vietnam",
+    duration: "7 Days / 6 Nights",
+    durationBadge: "6 Nights / 7 Days",
+    startingPrice: "₹28,999",
+    priceDisplay: "From ₹28,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Discover Vietnam's greatest wonders: Hanoi Old Quarter, overnight cruise across emerald Halong Bay karsts, and the Golden Bridge at Ba Na Hills.",
+    hotelInfo: {
+      hanoi: "4-Star Hotel in Hanoi Old Quarter (2 Nights)",
+      halongBay: "5-Star Overnight Halong Cruise (1 Night)",
+      daNang: "4-Star Beachfront Hotel near My Khe Beach (3 Nights)"
+    },
+    inclusions: [
+      "Vietnam E-Visa processing assistance",
+      "6 Nights hotel and Halong Bay cruise stay",
+      "Ba Na Hills cable car & Golden Bridge access",
+      "Hanoi city tour, Water Puppet Show & Hoi An Lantern Town",
+      "Private transfers & licensed guide"
+    ],
+    exclusions: [
+      "International and internal flights",
+      "Personal insurance and tips"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Hanoi", description: "Airport pickup and Hanoi Old Quarter evening cyclo tour." },
+      { day: 2, title: "Hanoi Discovery", description: "Tour Hoan Kiem Lake, Temple of Literature & Water Puppetry." },
+      { day: 3, title: "Halong Bay Overnight Cruise", description: "Board 5-star cruise with kayaking & cave visits." },
+      { day: 4, title: "Fly to Da Nang", description: "Disembark cruise and fly to coastal Da Nang." },
+      { day: 5, title: "Ba Na Hills & Golden Bridge", description: "Cable car ride to Golden Bridge & French Village." },
+      { day: 6, title: "Hoi An Lantern Town", description: "Evening lantern boat tour in UNESCO Hoi An." },
+      { day: 7, title: "Da Nang Departure", description: "Airport drop-off." }
+    ]
+  },
+  {
+    id: "singapore-sentosa-explorer",
+    slug: "singapore-sentosa-explorer",
+    category: "international",
+    title: "Singapore: Marina Bay, Universal Studios & Sentosa",
+    destination: "Singapore",
+    duration: "5 Days / 4 Nights",
+    durationBadge: "4 Nights / 5 Days",
+    startingPrice: "₹34,999",
+    priceDisplay: "From ₹34,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1508964942454-1a56651d54ac?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Futuristic Gardens by the Bay, thrilling Universal Studios Singapore, Sentosa Cable Car with Wings of Time, and Night Safari adventures.",
+    hotelInfo: {
+      singapore: "4-Star Central Hotel near Orchard / Lavender / Bugis (4 Nights)"
+    },
+    inclusions: [
+      "Singapore Visa filing & SG Arrival Card assistance",
+      "4 Nights accommodation with daily breakfast",
+      "Half-day Singapore City Tour (Merlion, Marina Bay, Chinatown)",
+      "Sentosa Island tour with Cable Car, SEA Aquarium & Wings of Time",
+      "Universal Studios Singapore full-day pass & Gardens by the Bay"
+    ],
+    exclusions: [
+      "International flights to Changi Airport (SIN)",
+      "Personal meals and attraction upgrades"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Singapore — Night Safari", description: "Transfer to hotel and enjoy nocturnal wildlife tram at Night Safari." },
+      { day: 2, title: "Singapore City Tour & Gardens by the Bay", description: "Merlion Park photo stop and Cloud Forest / Flower Dome." },
+      { day: 3, title: "Universal Studios Singapore", description: "Full day of movie-themed rides and attractions on Sentosa." },
+      { day: 4, title: "Sentosa Cable Car & Wings of Time", description: "Cable car ride, Madame Tussauds, and evening laser show." },
+      { day: 5, title: "Jewel Changi & Departure", description: "Check out and explore Jewel Changi Waterfall before flight." }
+    ]
+  },
+  {
+    id: "bali-indonesia-island-retreat",
+    slug: "bali-indonesia-island-retreat",
+    category: "international",
+    title: "Bali – Indonesia: Ubud Jungle, Nusa Penida & Kuta",
+    destination: "Bali, Indonesia",
+    duration: "6 Days / 5 Nights",
+    durationBadge: "5 Nights / 6 Days",
+    startingPrice: "₹29,999",
+    priceDisplay: "From ₹29,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Tropical paradise combining Ubud's lush Tegalalang rice terraces and Bali Swing with Nusa Penida's Kelingking cliff beaches and Uluwatu sunset temples.",
+    hotelInfo: {
+      kuta: "4-Star Beach Resort in Kuta / Seminyak (3 Nights)",
+      ubud: "Luxury Private Pool Villa in Ubud (2 Nights)"
+    },
+    inclusions: [
+      "Indonesia E-Visa filing assistance",
+      "5 Nights stay (Resort + Private Pool Villa in Ubud)",
+      "Nusa Penida West Island day trip by fast boat with lunch",
+      "Kintamani Volcano, Tegalalang Rice Terraces & Bali Swing",
+      "Tanah Lot & Uluwatu Temple Kecak dance sunset tour"
+    ],
+    exclusions: [
+      "Flights to Denpasar (DPS)",
+      "Bali tourist levy and optional water sports"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Bali", description: "Warm welcome at Ngurah Rai Airport and transfer to Seminyak/Kuta." },
+      { day: 2, title: "Nusa Penida Island Day Tour", description: "Speedboat to Kelingking Beach, Angel's Billabong & Crystal Bay." },
+      { day: 3, title: "Water Sports & Uluwatu Sunset", description: "Tanjung Benoa beach + Uluwatu cliff temple." },
+      { day: 4, title: "Transfer to Ubud Private Villa", description: "Visit Tanah Lot Temple en route to serene Ubud jungle villa." },
+      { day: 5, title: "Kintamani Volcano & Bali Swing", description: "Mount Batur viewpoint, coffee plantation, and jungle swing." },
+      { day: 6, title: "Bali Departure", description: "Transfer to Denpasar Airport." }
+    ]
+  },
+  {
+    id: "oman-muscat-wahiba-explorer",
+    slug: "oman-muscat-wahiba-explorer",
+    category: "international",
+    title: "Oman: Muscat, Wadi Shab & Wahiba Desert",
+    destination: "Muscat & Wahiba Sands, Oman",
+    duration: "5 Days / 4 Nights",
+    durationBadge: "4 Nights / 5 Days",
+    startingPrice: "₹32,999",
+    priceDisplay: "From ₹32,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1578895101408-1a36b834405b?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1578895101408-1a36b834405b?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Uncover Arabian splendor in Oman: Sultan Qaboos Grand Mosque, emerald canyons of Wadi Shab, Mutrah Souq, and desert stargazing at Wahiba Sands.",
+    hotelInfo: {
+      muscat: "4-Star Hotel in Muscat Al Khuwair / Qurum (3 Nights)",
+      wahiba: "Luxury Desert Camp in Wahiba Sands (1 Night)"
+    },
+    inclusions: [
+      "Oman 10-Day / 30-Day Tourist Visa filing assistance",
+      "4 Nights accommodation with daily breakfast",
+      "Muscat City Tour: Grand Mosque, Royal Opera House & Mutrah Souq",
+      "Wadi Shab & Bimmah Sinkhole coastal excursion",
+      "Wahiba Sands 4x4 dune drive & desert camp dinner"
+    ],
+    exclusions: [
+      "Flights to Muscat International Airport (MCT)",
+      "Personal expenses"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Muscat", description: "Airport pickup and evening stroll along Mutrah Corniche." },
+      { day: 2, title: "Muscat Grand Mosque & Heritage", description: "Visit Sultan Qaboos Grand Mosque, Al Alam Palace & Mutrah Souq." },
+      { day: 3, title: "Bimmah Sinkhole & Wadi Shab", description: "Swim in turquoise wadi canyons along the Arabian Sea coast." },
+      { day: 4, title: "Wahiba Sands Desert Camp", description: "4x4 sunset dune drive and Bedouin dinner under desert stars." },
+      { day: 5, title: "Departure from Muscat", description: "Return transfer to Muscat Airport." }
+    ]
+  },
+  {
+    id: "malaysia-kuala-lumpur-langkawi",
+    slug: "malaysia-kuala-lumpur-langkawi",
+    category: "international",
+    title: "Malaysia: Kuala Lumpur, Genting & Langkawi",
+    destination: "Kuala Lumpur & Langkawi, Malaysia",
+    duration: "6 Days / 5 Nights",
+    durationBadge: "5 Nights / 6 Days",
+    startingPrice: "₹26,499",
+    priceDisplay: "From ₹26,499",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Iconic Petronas Twin Towers and Genting Highlands cable car paired with tropical island hopping and SkyCab panoramas in duty-free Langkawi.",
+    hotelInfo: {
+      kualaLumpur: "4-Star Hotel near Bukit Bintang (3 Nights)",
+      langkawi: "4-Star Beach Resort in Pantai Cenang (2 Nights)"
+    },
+    inclusions: [
+      "Malaysia Visa & MDAC digital card filing support",
+      "5 Nights accommodation with daily breakfast",
+      "Kuala Lumpur city tour & Petronas Twin Towers photo stop",
+      "Genting Highlands full day tour with Batu Caves & Awana SkyWay",
+      "Langkawi Island Hopping tour & SkyCab cable car"
+    ],
+    exclusions: [
+      "International and KUL-LGK domestic flights",
+      "Tourism tax payable at hotels"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Kuala Lumpur", description: "Transfer from KLIA to central Bukit Bintang hotel." },
+      { day: 2, title: "Batu Caves & Genting Highlands", description: "Visit rainbow Batu Caves steps and ride Awana SkyWay gondola." },
+      { day: 3, title: "Kuala Lumpur City Highlights", description: "Explore KL Tower, Independence Square, and Twin Towers." },
+      { day: 4, title: "Fly to Langkawi", description: "Short flight to Langkawi and relax on Pantai Cenang Beach." },
+      { day: 5, title: "Langkawi SkyCab & Island Hopping", description: "Ride Langkawi SkyBridge & visit Pregnant Maiden Island." },
+      { day: 6, title: "Malaysia Departure", description: "Transfer to airport for return flight." }
+    ]
+  },
+  {
+    id: "maldives-overwater-resort-escape",
+    slug: "maldives-overwater-resort-escape",
+    category: "international",
+    title: "Maldives: Luxury Beach & Overwater Villa Escape",
+    destination: "Maldives",
+    duration: "4 Days / 3 Nights",
+    durationBadge: "3 Nights / 4 Days",
+    startingPrice: "₹44,999",
+    priceDisplay: "From ₹44,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Crystal-clear turquoise atolls, private beach & overwater villas, speed boat transfers from Male, all-inclusive dining, and sunset dolphin cruises.",
+    hotelInfo: {
+      maldives: "4-Star / 5-Star Private Island Resort (Beach Villa + Overwater Split Option)"
+    },
+    inclusions: [
+      "3 Nights private island resort stay (Full Board / All-Inclusive options)",
+      "Return speedboat / seaplane airport transfers from Male (MLE)",
+      "IMUGA Traveler Declaration assistance",
+      "Complimentary non-motorized water sports & snorkeling gear",
+      "Green Tax and Maldivian resort taxes included"
+    ],
+    exclusions: [
+      "International flights to Male (MLE)",
+      "Spa treatments & scuba excursions"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Male — Speedboat to Island Resort", description: "Greet at Male Airport and speedboat across turquoise lagoons to your island resort." },
+      { day: 2, title: "Lagoon Snorkeling & Beachfront Bliss", description: "Explore vibrant house reefs, relax by the infinity pool, and enjoy candlelit beach dining." },
+      { day: 3, title: "Water Villa Experience & Sunset Cruise", description: "Optional upgrade to overwater pool villa and sunset dolphin spotting." },
+      { day: 4, title: "Maldives Departure", description: "Morning island breakfast and speedboat return to Male Airport." }
+    ]
+  },
+
+  // ================= UMRAH & CHARDHAM PACKAGES =================
+  {
+    id: "premium-umrah-package",
+    slug: "premium-umrah-package",
+    category: "umrah",
+    title: "15 Days Executive Umrah Package",
+    destination: "Makkah & Madinah, Saudi Arabia",
+    duration: "15 Days / 14 Nights",
+    durationBadge: "14 Nights / 15 Days",
+    startingPrice: "₹74,999",
+    priceDisplay: "From ₹74,999",
+    featured: true,
+    coverImage: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "A spiritually enriching Umrah experience designed with comfort, proximity to the Holy Harams, guided Ziyarat tours, and personalized ground assistance.",
+    hotelInfo: {
+      makkah: "5-Star Hotel within 250m of Masjid Al Haram",
+      madinah: "5-Star Hotel facing Masjid An Nabawi"
+    },
+    inclusions: [
+      "Umrah Visa with BRN & comprehensive medical insurance",
+      "7 Nights Makkah + 7 Nights Madinah near Holy Harams",
+      "Daily buffet breakfast & dinner",
+      "VIP AC coach transfers & guided Makkah/Madinah Ziyarat tours",
+      "Complimentary 5 Litre Zamzam water can per pilgrim"
+    ],
+    exclusions: [
+      "Round-trip flights (group airfare quotes available on request)",
+      "Personal laundry and excess baggage charges"
+    ],
+    itinerary: [
+      { day: 1, title: "Arrive in Jeddah & Transfer to Makkah", description: "Airport welcome, VIP coach transfer to Makkah, and guided Umrah." },
+      { day: 2, title: "Ibadah & Makkah Ziyarat", description: "Prayers in Masjid Al Haram and historical Ziyarat to Jabal Al-Noor, Mina & Arafat." },
+      { day: 8, title: "Transfer to Madinah Al Munawwarah", description: "Haramain high-speed rail / VIP coach to Madinah & Rawdah Sharif assistance." },
+      { day: 15, title: "Departure from Madinah / Jeddah", description: "Transfer to airport with Zamzam and cherished memories." }
+    ]
+  },
+  {
+    id: "chardham-yatra-package",
+    slug: "chardham-yatra-package",
+    category: "domestic",
+    title: "CharDham Yatra Package: Yamunotri, Gangotri, Kedarnath & Badrinath",
+    destination: "Uttarakhand, India",
+    duration: "10 Days / 9 Nights",
+    durationBadge: "9 Nights / 10 Days",
+    startingPrice: "₹28,999",
+    priceDisplay: "From ₹28,999",
+    featured: false,
+    coverImage: "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop",
+    gallery: [
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?q=80&w=1200&auto=format&fit=crop"
+    ],
+    overview: "Sacred Himalayan CharDham pilgrimage covering Yamunotri, Gangotri, Kedarnath, and Badrinath with Yatra registration, deluxe stays, and helicopter assistance.",
+    hotelInfo: {
+      route: "Deluxe Hotels / Mountain Camps across Barkot, Uttarkashi, Guptkashi & Badrinath"
+    },
+    inclusions: [
+      "9 Nights comfortable accommodation with pure veg breakfast & dinner",
+      "Mandatory CharDham Yatra biometric registration support",
+      "Dedicated mountain Tempo Traveller / Innova from Haridwar / Delhi"
+    ],
+    exclusions: [
+      "Kedarnath helicopter / pony / doli charges",
+      "VIP Darshan slips and personal expenses"
+    ],
+    itinerary: [
+      { day: 1, title: "Haridwar to Barkot", description: "Pickup and scenic drive to Barkot base for Yamunotri." },
+      { day: 2, title: "Yamunotri Darshan", description: "Trek / pony to sacred Yamunotri Temple and Surya Kund." },
+      { day: 4, title: "Gangotri Darshan", description: "Bhagirathi riverside prayers at Gangotri Dham." },
+      { day: 6, title: "Kedarnath Dham", description: "Trek or helicopter darshan at Shri Kedarnath Ji." },
+      { day: 8, title: "Badrinath Dham & Mana Village", description: "Darshan at Shri Badrinath Temple & Mana, India's last village." },
+      { day: 10, title: "Return to Haridwar / Delhi", description: "Conclude blessed yatra with evening drop." }
     ]
   }
 ];

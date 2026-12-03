@@ -19,21 +19,24 @@ import {
   Compass,
   Building2,
   ChevronRight,
-  Flag
+  Flag,
+  Hotel
 } from 'lucide-react';
-import { WHATSAPP_CONFIG, buildWhatsAppUrl, formatVisaQuoteMessage } from '@/lib/whatsapp';
-import { countries } from '@/data/countries';
+import { WHATSAPP_CONFIG, buildWhatsAppUrl, formatVisaQuoteMessage, formatVoidServiceMessage } from '@/lib/whatsapp';
+import { countries, nationalities, getCountriesForNationality, getVisasForNationality } from '@/data/countries';
+import { VOID_TICKET_SERVICES } from '@/data/voidServices';
 
 export default function HeroSection() {
   const [activeTab, setActiveTab] = useState('visas');
 
   // Pill Sub-options state per tab
+  const [voidServiceId, setVoidServiceId] = useState('live-pnr-dummy');
   const [flightSubOption, setFlightSubOption] = useState('One Way');
   const [visaSubOption, setVisaSubOption] = useState('All Options');
   const [holidaySubOption, setHolidaySubOption] = useState('International');
   const [docSubOption, setDocSubOption] = useState('OK to Board (OTB)');
 
-  // Void Ticket / Flights form state
+  // Void Ticket / Flights / Live Hotel form state
   const [dummyForm, setDummyForm] = useState({
     from: 'DEL - New Delhi, India',
     to: 'DXB - Dubai, UAE',
@@ -47,28 +50,28 @@ export default function HeroSection() {
     multiLeg2Date: '',
     passengers: '1 Adult',
     cabinClass: 'Economy',
+    indigoDestination: 'UAE',
+    voidAirline: 'FlyDubai',
+    voidDestination: 'Russia',
+    hotelDestination: 'Thailand',
+    hotelCheckIn: '',
+    hotelNights: '5 Nights',
   });
 
-  // Visa form state
+  // Visa form state (default India -> UAE -> first UAE option)
   const [visaForm, setVisaForm] = useState({
     nationality: 'India',
     country: 'UAE',
-    selectedOption: 'Tourist Visa – 30 Days',
+    selectedOption: 'Transit Visa DXB – 48 Hours',
     travellers: '1 Traveller',
   });
 
-  const handleCountryChange = (countryName) => {
-    const selected = countries.find(c => c.name === countryName);
-    const defaultOption = selected?.visas[0]?.title || '';
-    setVisaForm(prev => ({
-      ...prev,
-      country: countryName,
-      selectedOption: defaultOption,
-    }));
-  };
-
-  const selectedCountryObj = countries.find(c => c.name === visaForm.country) || countries.find(c => c.name === 'UAE') || countries[0];
-  const currentVisaOptions = selectedCountryObj?.visas || [];
+  const eligibleCountries = getCountriesForNationality(visaForm.nationality);
+  const selectedCountryObj =
+    eligibleCountries.find((c) => c.name === visaForm.country) ||
+    eligibleCountries[0] ||
+    countries[0];
+  const currentVisaOptions = getVisasForNationality(selectedCountryObj, visaForm.nationality);
 
   // Filter options based on sub-option filter if user clicks pill
   const filteredVisaOptions = visaSubOption === 'Visas Only'
@@ -77,9 +80,57 @@ export default function HeroSection() {
       ? currentVisaOptions.filter(v => v.category === 'service')
       : currentVisaOptions;
 
+  const activeVisaOptions = filteredVisaOptions.length > 0 ? filteredVisaOptions : currentVisaOptions;
+
+  const handleNationalityChange = (newNationality) => {
+    const nextEligible = getCountriesForNationality(newNationality);
+    const keepCurrent = nextEligible.find((c) => c.name === visaForm.country);
+    const nextCountry = keepCurrent || nextEligible[0];
+    const nextOptions = getVisasForNationality(nextCountry, newNationality);
+
+    setVisaSubOption('All Options');
+    setVisaForm((prev) => ({
+      ...prev,
+      nationality: newNationality,
+      country: nextCountry?.name || prev.country,
+      selectedOption: nextOptions[0]?.title || 'On Request / Embassy Assessment',
+    }));
+  };
+
+  const handleCountryChange = (countryName) => {
+    const selected =
+      eligibleCountries.find((c) => c.name === countryName) ||
+      countries.find((c) => c.name === countryName);
+    const options = getVisasForNationality(selected, visaForm.nationality);
+    const filtered = visaSubOption === 'Visas Only'
+      ? options.filter((v) => v.category !== 'service')
+      : visaSubOption === 'Services Only'
+        ? options.filter((v) => v.category === 'service')
+        : options;
+
+    setVisaForm((prev) => ({
+      ...prev,
+      country: countryName,
+      selectedOption: (filtered[0] || options[0])?.title || '',
+    }));
+  };
+
+  const handleVisaSubOptionChange = (option) => {
+    setVisaSubOption(option);
+    const nextFiltered = option === 'Visas Only'
+      ? currentVisaOptions.filter((v) => v.category !== 'service')
+      : option === 'Services Only'
+        ? currentVisaOptions.filter((v) => v.category === 'service')
+        : currentVisaOptions;
+
+    if (nextFiltered.length > 0 && !nextFiltered.some((v) => v.title === visaForm.selectedOption)) {
+      setVisaForm((prev) => ({ ...prev, selectedOption: nextFiltered[0].title }));
+    }
+  };
+
   // Holidays form state
   const [holidayForm, setHolidayForm] = useState({
-    destination: 'Dubai Grand Explorer & Desert Safari',
+    destination: 'Dubai – UAE: Desert Safari & Burj Khalifa',
     travelMonth: 'Upcoming Season',
     duration: '4 Nights / 5 Days',
     travellers: '2 Adults (Couple)',
@@ -114,59 +165,85 @@ export default function HeroSection() {
     { code: 'KUL', name: 'KUL - Kuala Lumpur, Malaysia' },
   ];
 
-  // Dynamic holiday destinations per sub-category
+  // Dynamic holiday destinations per sub-category (7 Domestic, 8 International, Umrah/CharDham)
   const internationalDestinations = [
-    'Dubai Grand Explorer & Desert Safari',
-    'Thailand Island Paradise (Phuket & Bangkok)',
-    'Enchanting Vietnam (Hanoi & Halong Bay)',
-    'Bali Tropical Romance & Ubud Retreat',
-    'Singapore City & Sentosa Island Tour',
+    'Dubai – UAE: Desert Safari & Burj Khalifa',
+    'Thailand: Phuket Island & Bangkok City',
+    'Vietnam: Hanoi, Halong Bay & Da Nang',
+    'Singapore: Marina Bay, Universal Studios & Sentosa',
+    'Bali – Indonesia: Ubud Jungle, Nusa Penida & Kuta',
+    'Oman: Muscat, Wadi Shab & Wahiba Desert',
+    'Malaysia: Kuala Lumpur, Genting & Langkawi',
+    'Maldives: Luxury Beach & Overwater Villa Escape',
   ];
 
   const domesticDestinations = [
-    'Magical Manali & Solang Valley Snow Escape',
-    'Heaven on Earth: Kashmir & Gulmarg',
-    'Exotic Andaman & Havelock Coral Beaches',
-    'Sunkissed Goa Beach & Heritage Getaway',
-    'Kerala Backwaters & Munnar Hills',
-    'Royal Rajasthan (Jaipur & Udaipur)',
+    'Kashmir Package: Srinagar, Gulmarg & Pahalgam',
+    'Shimla – Manali Snow & Valley Retreat',
+    'Goa: Beaches, Heritage & Sunset Cruise',
+    'Kerala: Munnar Hills, Thekkady & Alleppey Houseboat',
+    'Mussoorie – Nainital Himalayan Lakes & Hills',
+    'Andaman & Nicobar Islands: Havelock & Port Blair',
+    'Sikkim: Gangtok, Tsomgo Lake & Lachung Valley',
   ];
 
   const umrahDestinations = [
     '15 Days Executive Umrah Package (5-Star Close to Haram)',
+    'CharDham Yatra Package: Yamunotri, Gangotri, Kedarnath & Badrinath',
     '10 Days VIP Umrah Pilgrimage',
     'Customized Family Umrah & Ziyarat Package',
   ];
 
   // ================= Form Submissions with WhatsApp Conversion =================
+  const activeVoidService =
+    VOID_TICKET_SERVICES.find((s) => s.id === voidServiceId) || VOID_TICKET_SERVICES[0];
+
   const handleVoidTicketSubmit = (e) => {
     e.preventDefault();
-    let flightDetails = '';
 
-    if (flightSubOption === 'Multi City') {
-      flightDetails = `
-🛫 *Leg 1:* ${dummyForm.multiLeg1From} ➔ ${dummyForm.multiLeg1To} (${dummyForm.multiLeg1Date || 'Date TBD'})
-🛫 *Leg 2:* ${dummyForm.multiLeg2From} ➔ ${dummyForm.multiLeg2To} (${dummyForm.multiLeg2Date || 'Date TBD'})`;
+    let message = '';
+    if (voidServiceId === 'indigo-return') {
+      message = formatVoidServiceMessage({
+        serviceTitle: activeVoidService.title,
+        destination: dummyForm.indigoDestination,
+        departDate: dummyForm.departDate,
+        returnDate: dummyForm.returnDate,
+        passengers: dummyForm.passengers,
+      });
+    } else if (voidServiceId === 'void-return-cancellation') {
+      message = formatVoidServiceMessage({
+        serviceTitle: activeVoidService.title,
+        airline: dummyForm.voidAirline,
+        destination: dummyForm.voidDestination,
+        departDate: dummyForm.departDate,
+        returnDate: dummyForm.returnDate,
+        passengers: dummyForm.passengers,
+      });
+    } else if (voidServiceId === 'live-hotel-bookings') {
+      message = formatVoidServiceMessage({
+        serviceTitle: activeVoidService.title,
+        destination: dummyForm.hotelDestination,
+        checkInDate: dummyForm.hotelCheckIn,
+        nights: dummyForm.hotelNights,
+        passengers: dummyForm.passengers,
+      });
     } else {
-      const returnDateStr = flightSubOption === 'Round Trip'
-        ? `\n📅 *Return Date:* ${dummyForm.returnDate || 'Flexible / To be confirmed'}`
-        : '';
-      flightDetails = `
-🛫 *From:* ${dummyForm.from}
-🛬 *To:* ${dummyForm.to}
-📅 *Departure Date:* ${dummyForm.departDate || 'Immediate / Flexible'}${returnDateStr}`;
+      message = formatVoidServiceMessage({
+        serviceTitle: activeVoidService.title,
+        tripType: flightSubOption,
+        from: dummyForm.from,
+        to: dummyForm.to,
+        departDate: dummyForm.departDate,
+        returnDate: dummyForm.returnDate,
+        multiLeg1From: dummyForm.multiLeg1From,
+        multiLeg1To: dummyForm.multiLeg1To,
+        multiLeg1Date: dummyForm.multiLeg1Date,
+        multiLeg2From: dummyForm.multiLeg2From,
+        multiLeg2To: dummyForm.multiLeg2To,
+        multiLeg2Date: dummyForm.multiLeg2Date,
+        passengers: dummyForm.passengers,
+      });
     }
-
-    const message = `✈️ *VOID TICKET / FLIGHT ITINERARY ENQUIRY*
-━━━━━━━━━━━━━━━━━━━━
-📌 *Service:* Verifiable Void Ticket / Flight Itinerary for Visa
-🔄 *Trip Type:* ${flightSubOption}${flightDetails}
-👥 *Passengers:* ${dummyForm.passengers}
-💺 *Class:* ${dummyForm.cabinClass}
-
-━━━━━━━━━━━━━━━━━━━━
-_Enquiry from Horizon Tourism & Visas Portal_
-_Please share available flight combinations with verifiable PNR and instant quote._`;
 
     window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
   };
@@ -332,7 +409,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                       <button
                         key={option}
                         type="button"
-                        onClick={() => setVisaSubOption(option)}
+                        onClick={() => handleVisaSubOptionChange(option)}
                         className={`rounded-full border-2 px-3.5 py-2 sm:px-5 sm:py-2.5 flex items-center gap-2 text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer ${
                           isSelected
                             ? 'border-brand-navy bg-brand-navy/10 text-brand-navy shadow-sm'
@@ -351,9 +428,20 @@ _Please assist with documentation verification, airline clearance, and requireme
 
                   <div className="ml-auto hidden md:flex items-center gap-1.5 text-xs text-blue-700 bg-blue-50 px-3 py-1.5 rounded-full font-semibold border border-blue-200">
                     <Globe2 className="w-4 h-4 text-blue-600" />
-                    <span>35 Countries &amp; Specialized Desks</span>
+                    <span>
+                      {visaForm.nationality === 'Africa'
+                        ? '29 Countries • On Request / Embassy Assessment'
+                        : `${eligibleCountries.length} Countries Eligible for ${visaForm.nationality}`}
+                    </span>
                   </div>
                 </div>
+
+                {visaForm.nationality === 'Africa' && (
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs text-amber-900 font-semibold flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>African Passport Holders: All 29 standard destinations are available on an &ldquo;On Request / Embassy Assessment&rdquo; basis.</span>
+                  </div>
+                )}
 
                 {/* Form Inputs: Nationality + Destination Country + Dynamic Visa/Service Options + Travellers */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -365,29 +453,29 @@ _Please assist with documentation verification, airline clearance, and requireme
                     </label>
                     <select
                       value={visaForm.nationality}
-                      onChange={(e) => setVisaForm({ ...visaForm, nationality: e.target.value })}
+                      onChange={(e) => handleNationalityChange(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                     >
-                      <option value="India">India</option>
-                      <option value="Nepal">Nepal</option>
-                      <option value="Sri Lanka">Sri Lanka</option>
-                      <option value="Bangladesh">Bangladesh</option>
-                      <option value="Africa">Africa</option>
+                      {nationalities.map((nat) => (
+                        <option key={nat} value={nat}>
+                          {nat}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
-                  {/* Country Dropdown */}
+                  {/* Country Dropdown filtered by selected Nationality */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
                       <Globe2 className="w-3.5 h-3.5 text-brand-navy" />
-                      <span>Destination Country</span>
+                      <span>Destination Country ({eligibleCountries.length})</span>
                     </label>
                     <select
                       value={visaForm.country}
                       onChange={(e) => handleCountryChange(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                     >
-                      {countries.map((c) => (
+                      {eligibleCountries.map((c) => (
                         <option key={c.id} value={c.name}>
                           {c.flag} {c.name}
                         </option>
@@ -395,7 +483,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                     </select>
                   </div>
 
-                  {/* Dynamic Visa / Service Type Dropdown populated from data/countries.js */}
+                  {/* Dynamic Visa / Service Type Dropdown populated from Nationality Matrix */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-brand-navy" />
@@ -406,7 +494,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                       onChange={(e) => setVisaForm({ ...visaForm, selectedOption: e.target.value })}
                       className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                     >
-                      {filteredVisaOptions.map((opt) => (
+                      {activeVisaOptions.map((opt) => (
                         <option key={opt.id} value={opt.title}>
                           {opt.category === 'service' ? '⚡ ' : '📄 '}{opt.title}
                         </option>
@@ -588,87 +676,250 @@ _Please assist with documentation verification, airline clearance, and requireme
               </form>
             )}
 
-            {/* TAB 3: VOID TICKET (Renamed from Dummy Ticket) */}
+            {/* TAB 3: VOID TICKET & LIVE HOTEL SERVICES */}
             {activeTab === 'void-ticket' && (
-              <form onSubmit={handleVoidTicketSubmit} className="space-y-4 sm:space-y-6 w-full max-w-full">
+              <form onSubmit={handleVoidTicketSubmit} className="space-y-4 sm:space-y-5 w-full max-w-full">
                 
-                {/* Pill-Shaped Radio Option Buttons (One Way, Round Trip, Multi City) */}
+                {/* Interactive 4-Service Sub-Option Pills */}
                 <div className="flex flex-wrap items-center gap-2 pb-3 sm:pb-4 border-b border-slate-100 w-full max-w-full">
-                  {['One Way', 'Round Trip', 'Multi City'].map((option) => {
-                    const isSelected = flightSubOption === option;
+                  {VOID_TICKET_SERVICES.map((svc) => {
+                    const isSelected = voidServiceId === svc.id;
                     return (
                       <button
-                        key={option}
+                        key={svc.id}
                         type="button"
-                        onClick={() => setFlightSubOption(option)}
-                        className={`rounded-full border-2 px-3.5 py-2 sm:px-5 sm:py-2.5 flex items-center gap-2 text-xs sm:text-sm font-bold transition-all duration-150 cursor-pointer ${
+                        onClick={() => setVoidServiceId(svc.id)}
+                        className={`rounded-full border-2 px-3 py-2 sm:px-4 sm:py-2 flex items-center gap-2 text-xs font-bold transition-all duration-150 cursor-pointer ${
                           isSelected
                             ? 'border-brand-navy bg-brand-navy/10 text-brand-navy shadow-sm'
                             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
                         }`}
                       >
-                        {/* Custom Circular Radio Indicator */}
-                        <span className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        <span className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${
                           isSelected ? 'border-brand-navy' : 'border-slate-300'
                         }`}>
-                          {isSelected && <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-brand-navy" />}
+                          {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-brand-navy" />}
                         </span>
-                        <span>{option}</span>
+                        <span>{svc.shortLabel}</span>
                       </button>
                     );
                   })}
+                </div>
 
-                  <div className="ml-auto hidden md:flex items-center gap-1.5 text-xs text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full font-semibold border border-emerald-200">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    <span>100% Verifiable Void Ticket (PNR)</span>
+                {/* Selected Service Highlights Bar */}
+                <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-black text-brand-navy">{activeVoidService.title}</span>
+                      <span className="bg-brand-yellow/25 text-brand-dark font-extrabold px-2.5 py-0.5 rounded-full text-[11px]">
+                        {activeVoidService.badge}
+                      </span>
+                    </div>
+                    <p className="text-slate-600 font-medium">
+                      {activeVoidService.highlights.join(' • ')}
+                    </p>
                   </div>
                 </div>
 
-                {/* Form Fields: Standard One Way / Round Trip */}
-                {flightSubOption !== 'Multi City' ? (
+                {/* Sub-service 1: LIVE PNR / DUMMY TICKETS */}
+                {voidServiceId === 'live-pnr-dummy' && (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {['One Way', 'Round Trip', 'Multi City'].map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setFlightSubOption(option)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                            flightSubOption === option
+                              ? 'bg-brand-navy text-white border-brand-navy'
+                              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                      <span className="text-[11px] text-slate-500 font-medium ml-auto hidden sm:inline">
+                        GCC • Asian Countries • Europe &amp; USA
+                      </span>
+                    </div>
+
+                    {flightSubOption !== 'Multi City' ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                            <MapPin className="w-3.5 h-3.5 text-brand-navy" />
+                            <span>Flying From</span>
+                          </label>
+                          <select
+                            value={dummyForm.from}
+                            onChange={(e) => setDummyForm({ ...dummyForm, from: e.target.value })}
+                            className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                          >
+                            {popularAirports.map((ap) => (
+                              <option key={ap.code} value={ap.name}>{ap.name}</option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                            <Plane className="w-3.5 h-3.5 text-brand-navy" />
+                            <span>Flying To</span>
+                          </label>
+                          <select
+                            value={dummyForm.to}
+                            onChange={(e) => setDummyForm({ ...dummyForm, to: e.target.value })}
+                            className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                          >
+                            <option value="DXB - Dubai, UAE">DXB - Dubai, UAE (GCC)</option>
+                            <option value="MCT - Muscat, Oman">MCT - Muscat, Oman (GCC)</option>
+                            <option value="DOH - Doha, Qatar">DOH - Doha, Qatar (GCC)</option>
+                            <option value="JED - Jeddah, Saudi Arabia">JED - Saudi Arabia (GCC)</option>
+                            <option value="BKK - Bangkok, Thailand">BKK - Thailand (Asia)</option>
+                            <option value="KUL - Kuala Lumpur, Malaysia">KUL - Malaysia (Asia)</option>
+                            <option value="SIN - Singapore">SIN - Singapore (Asia)</option>
+                            <option value="NRT - Tokyo, Japan">NRT - Tokyo, Japan (Asia)</option>
+                            <option value="CDG - Paris, France">CDG - France / EU</option>
+                            <option value="ZRH - Zurich, Switzerland">ZRH - Switzerland / EU</option>
+                            <option value="JFK - New York, USA">JFK - USA / Canada</option>
+                          </select>
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                            <Calendar className="w-3.5 h-3.5 text-brand-navy" />
+                            <span>Departure Date</span>
+                          </label>
+                          <input
+                            type="date"
+                            value={dummyForm.departDate}
+                            onChange={(e) => setDummyForm({ ...dummyForm, departDate: e.target.value })}
+                            className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                          />
+                        </div>
+
+                        {flightSubOption === 'Round Trip' ? (
+                          <div className="space-y-1.5">
+                            <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                              <Calendar className="w-3.5 h-3.5 text-brand-navy" />
+                              <span>Return Date</span>
+                            </label>
+                            <input
+                              type="date"
+                              value={dummyForm.returnDate}
+                              onChange={(e) => setDummyForm({ ...dummyForm, returnDate: e.target.value })}
+                              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                            />
+                          </div>
+                        ) : (
+                          <div className="space-y-1.5">
+                            <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                              <Users className="w-3.5 h-3.5 text-brand-navy" />
+                              <span>Passengers</span>
+                            </label>
+                            <select
+                              value={dummyForm.passengers}
+                              onChange={(e) => setDummyForm({ ...dummyForm, passengers: e.target.value })}
+                              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                            >
+                              <option value="1 Adult">1 Adult</option>
+                              <option value="2 Adults">2 Adults</option>
+                              <option value="3 Adults">3 Adults</option>
+                              <option value="4+ Family / Bulk">4+ Family / Bulk</option>
+                            </select>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                          <div>
+                            <label className="text-xs font-bold text-slate-700 block mb-1">Flight 1: From</label>
+                            <select
+                              value={dummyForm.multiLeg1From}
+                              onChange={(e) => setDummyForm({ ...dummyForm, multiLeg1From: e.target.value })}
+                              className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold"
+                            >
+                              {popularAirports.map(ap => <option key={ap.code} value={ap.name}>{ap.name}</option>)}
+                            </select>
+                          </div>
+                          <div>
+                            <label className="text-xs font-bold text-slate-700 block mb-1">Flight 1: To</label>
+                            <select
+                              value={dummyForm.multiLeg1To}
+                              onChange={(e) => setDummyForm({ ...dummyForm, multiLeg1To: e.target.value })}
+                              className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold"
+                            >
+                              {popularAirports.map(ap => <option key={ap.code} value={ap.name}>{ap.name}</option>)}
+                            </select>
+                          </div>
+                          <div>
+                            <label className="text-xs font-bold text-slate-700 block mb-1">Departure Date</label>
+                            <input
+                              type="date"
+                              value={dummyForm.multiLeg1Date}
+                              onChange={(e) => setDummyForm({ ...dummyForm, multiLeg1Date: e.target.value })}
+                              className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-medium"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                          <div>
+                            <label className="text-xs font-bold text-slate-700 block mb-1">Flight 2: From</label>
+                            <select
+                              value={dummyForm.multiLeg2From}
+                              onChange={(e) => setDummyForm({ ...dummyForm, multiLeg2From: e.target.value })}
+                              className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold"
+                            >
+                              {popularAirports.map(ap => <option key={ap.code} value={ap.name}>{ap.name}</option>)}
+                            </select>
+                          </div>
+                          <div>
+                            <label className="text-xs font-bold text-slate-700 block mb-1">Flight 2: To</label>
+                            <select
+                              value={dummyForm.multiLeg2To}
+                              onChange={(e) => setDummyForm({ ...dummyForm, multiLeg2To: e.target.value })}
+                              className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold"
+                            >
+                              {popularAirports.map(ap => <option key={ap.code} value={ap.name}>{ap.name}</option>)}
+                            </select>
+                          </div>
+                          <div>
+                            <label className="text-xs font-bold text-slate-700 block mb-1">Departure Date</label>
+                            <input
+                              type="date"
+                              value={dummyForm.multiLeg2Date}
+                              onChange={(e) => setDummyForm({ ...dummyForm, multiLeg2Date: e.target.value })}
+                              className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-medium"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Sub-service 2: INDIGO RETURN CANCELLATION TICKETS */}
+                {voidServiceId === 'indigo-return' && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {/* From Airport */}
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-brand-navy" />
-                        <span>Flying From</span>
+                        <Plane className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>IndiGo Sector</span>
                       </label>
                       <select
-                        value={dummyForm.from}
-                        onChange={(e) => setDummyForm({ ...dummyForm, from: e.target.value })}
+                        value={dummyForm.indigoDestination}
+                        onChange={(e) => setDummyForm({ ...dummyForm, indigoDestination: e.target.value })}
                         className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
                       >
-                        {popularAirports.map((ap) => (
-                          <option key={ap.code} value={ap.name}>
-                            {ap.name}
-                          </option>
+                        {activeVoidService.destinations.map((d) => (
+                          <option key={d} value={d}>{d}</option>
                         ))}
                       </select>
                     </div>
 
-                    {/* To Airport */}
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                        <Plane className="w-3.5 h-3.5 text-brand-navy" />
-                        <span>Flying To</span>
-                      </label>
-                      <select
-                        value={dummyForm.to}
-                        onChange={(e) => setDummyForm({ ...dummyForm, to: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-                      >
-                        <option value="DXB - Dubai, UAE">DXB - Dubai International, UAE</option>
-                        <option value="BKK - Bangkok, Thailand">BKK - Bangkok Suvarnabhumi, Thailand</option>
-                        <option value="SIN - Singapore Changi">SIN - Singapore Changi</option>
-                        <option value="JED - Jeddah / Makkah, Saudi Arabia">JED - Jeddah / Makkah, Saudi Arabia</option>
-                        <option value="LHR - London Heathrow, UK">LHR - London Heathrow, UK</option>
-                        <option value="CDG - Paris Charles de Gaulle">CDG - Paris (Schengen Area)</option>
-                        <option value="KUL - Kuala Lumpur, Malaysia">KUL - Kuala Lumpur, Malaysia</option>
-                        <option value="DPS - Bali, Indonesia">DPS - Bali, Indonesia</option>
-                      </select>
-                    </div>
-
-                    {/* Departure Date */}
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-brand-navy" />
@@ -678,108 +929,168 @@ _Please assist with documentation verification, airline clearance, and requireme
                         type="date"
                         value={dummyForm.departDate}
                         onChange={(e) => setDummyForm({ ...dummyForm, departDate: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800"
                       />
                     </div>
 
-                    {/* Return Date (if Round Trip) or Passengers count */}
-                    {flightSubOption === 'Round Trip' ? (
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-brand-navy" />
-                          <span>Return Date</span>
-                        </label>
-                        <input
-                          type="date"
-                          value={dummyForm.returnDate}
-                          onChange={(e) => setDummyForm({ ...dummyForm, returnDate: e.target.value })}
-                          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-                        />
-                      </div>
-                    ) : (
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                          <Users className="w-3.5 h-3.5 text-brand-navy" />
-                          <span>Passengers</span>
-                        </label>
-                        <select
-                          value={dummyForm.passengers}
-                          onChange={(e) => setDummyForm({ ...dummyForm, passengers: e.target.value })}
-                          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
-                        >
-                          <option value="1 Adult">1 Adult</option>
-                          <option value="2 Adults">2 Adults</option>
-                          <option value="3 Adults">3 Adults</option>
-                          <option value="4+ Family / Group">4+ Family / Group</option>
-                        </select>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  /* Form Fields: Multi City */
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
-                      <div>
-                        <label className="text-xs font-bold text-slate-700 block mb-1">Flight 1: From</label>
-                        <select
-                          value={dummyForm.multiLeg1From}
-                          onChange={(e) => setDummyForm({ ...dummyForm, multiLeg1From: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold"
-                        >
-                          {popularAirports.map(ap => <option key={ap.code} value={ap.name}>{ap.name}</option>)}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="text-xs font-bold text-slate-700 block mb-1">Flight 1: To</label>
-                        <select
-                          value={dummyForm.multiLeg1To}
-                          onChange={(e) => setDummyForm({ ...dummyForm, multiLeg1To: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold"
-                        >
-                          {popularAirports.map(ap => <option key={ap.code} value={ap.name}>{ap.name}</option>)}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="text-xs font-bold text-slate-700 block mb-1">Departure Date</label>
-                        <input
-                          type="date"
-                          value={dummyForm.multiLeg1Date}
-                          onChange={(e) => setDummyForm({ ...dummyForm, multiLeg1Date: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-medium"
-                        />
-                      </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Return Date</span>
+                      </label>
+                      <input
+                        type="date"
+                        value={dummyForm.returnDate}
+                        onChange={(e) => setDummyForm({ ...dummyForm, returnDate: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800"
+                      />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
-                      <div>
-                        <label className="text-xs font-bold text-slate-700 block mb-1">Flight 2: From</label>
-                        <select
-                          value={dummyForm.multiLeg2From}
-                          onChange={(e) => setDummyForm({ ...dummyForm, multiLeg2From: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold"
-                        >
-                          {popularAirports.map(ap => <option key={ap.code} value={ap.name}>{ap.name}</option>)}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="text-xs font-bold text-slate-700 block mb-1">Flight 2: To</label>
-                        <select
-                          value={dummyForm.multiLeg2To}
-                          onChange={(e) => setDummyForm({ ...dummyForm, multiLeg2To: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold"
-                        >
-                          {popularAirports.map(ap => <option key={ap.code} value={ap.name}>{ap.name}</option>)}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="text-xs font-bold text-slate-700 block mb-1">Departure Date</label>
-                        <input
-                          type="date"
-                          value={dummyForm.multiLeg2Date}
-                          onChange={(e) => setDummyForm({ ...dummyForm, multiLeg2Date: e.target.value })}
-                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-medium"
-                        />
-                      </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Users className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Passengers</span>
+                      </label>
+                      <select
+                        value={dummyForm.passengers}
+                        onChange={(e) => setDummyForm({ ...dummyForm, passengers: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800"
+                      >
+                        <option value="1 Adult">1 Adult</option>
+                        <option value="2 Adults">2 Adults</option>
+                        <option value="3 Adults">3 Adults</option>
+                        <option value="4+ Group">4+ Group</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
+
+                {/* Sub-service 3: VOID TICKETS & RETURN CANCELLATION TICKETS */}
+                {voidServiceId === 'void-return-cancellation' && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Plane className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Preferred Airline</span>
+                      </label>
+                      <select
+                        value={dummyForm.voidAirline}
+                        onChange={(e) => setDummyForm({ ...dummyForm, voidAirline: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                      >
+                        {activeVoidService.airlines.map((air) => (
+                          <option key={air} value={air}>{air}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Globe2 className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Destination</span>
+                      </label>
+                      <select
+                        value={dummyForm.voidDestination}
+                        onChange={(e) => setDummyForm({ ...dummyForm, voidDestination: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                      >
+                        {activeVoidService.destinations.map((d) => (
+                          <option key={d} value={d}>{d}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Departure Date</span>
+                      </label>
+                      <input
+                        type="date"
+                        value={dummyForm.departDate}
+                        onChange={(e) => setDummyForm({ ...dummyForm, departDate: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Return Date</span>
+                      </label>
+                      <input
+                        type="date"
+                        value={dummyForm.returnDate}
+                        onChange={(e) => setDummyForm({ ...dummyForm, returnDate: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* Sub-service 4: CONFIRMED / LIVE HOTEL BOOKINGS */}
+                {voidServiceId === 'live-hotel-bookings' && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Hotel className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Destination Country / City</span>
+                      </label>
+                      <select
+                        value={dummyForm.hotelDestination}
+                        onChange={(e) => setDummyForm({ ...dummyForm, hotelDestination: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-yellow"
+                      >
+                        {activeVoidService.destinations.map((d) => (
+                          <option key={d} value={d}>{d}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Check-In Date</span>
+                      </label>
+                      <input
+                        type="date"
+                        value={dummyForm.hotelCheckIn}
+                        onChange={(e) => setDummyForm({ ...dummyForm, hotelCheckIn: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Stay Duration</span>
+                      </label>
+                      <select
+                        value={dummyForm.hotelNights}
+                        onChange={(e) => setDummyForm({ ...dummyForm, hotelNights: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800"
+                      >
+                        <option value="3 Nights">3 Nights</option>
+                        <option value="5 Nights">5 Nights</option>
+                        <option value="7 Nights">7 Nights</option>
+                        <option value="14 Nights">14 Nights</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-700 flex items-center gap-1">
+                        <Users className="w-3.5 h-3.5 text-brand-navy" />
+                        <span>Guests</span>
+                      </label>
+                      <select
+                        value={dummyForm.passengers}
+                        onChange={(e) => setDummyForm({ ...dummyForm, passengers: e.target.value })}
+                        className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 text-xs sm:text-sm font-semibold text-slate-800"
+                      >
+                        <option value="1 Adult">1 Adult</option>
+                        <option value="2 Adults">2 Adults</option>
+                        <option value="3+ Family / Group">3+ Family / Group</option>
+                      </select>
                     </div>
                   </div>
                 )}
@@ -794,12 +1105,12 @@ _Please assist with documentation verification, airline clearance, and requireme
                     <span>Get Quote on WhatsApp</span>
                     <ArrowRight className="w-5 h-5" />
                   </button>
-                  <div className="flex items-center justify-center gap-4 mt-3 text-[11px] text-slate-500 font-medium">
-                    <span>⚡ 15-30 Min Delivery</span>
+                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-3 text-[11px] text-slate-500 font-medium">
+                    <span>⚡ Fast Turnaround</span>
                     <span>•</span>
-                    <span>✓ Live Airline PNR Code</span>
+                    <span>✓ LIVE PNR &amp; Hotel Vouchers</span>
                     <span>•</span>
-                    <span>🔒 Verifiable Void Ticket</span>
+                    <span>🔒 {activeVoidService.badge}</span>
                   </div>
                 </div>
 
