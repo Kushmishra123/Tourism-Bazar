@@ -6,11 +6,11 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowRight,
-  MessageCircle,
   Zap,
   CheckCircle2,
   FileText,
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { countries } from '@/data/countries';
 import { buildWhatsAppUrl, formatVisaEnquiryMessage } from '@/lib/whatsapp';
 import { useAutoSlider } from '@/hooks/useAutoSlider';
@@ -206,7 +206,7 @@ export default function TrendingVisasSlider() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold px-2.5 py-2.5 rounded-xl text-xs shadow-sm active:scale-95 transition-all text-center"
                       >
-                        <MessageCircle className="w-3.5 h-3.5 fill-brand-dark shrink-0" />
+                        <WhatsAppIcon className="w-4 h-4 text-brand-dark shrink-0" />
                         <span>Apply on WhatsApp</span>
                       </a>
                     </div>

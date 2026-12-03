@@ -5,8 +5,9 @@ import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
 import { 
   PlaneTakeoff, FileCheck, Building2, ShieldCheck, 
-  Clock, ArrowRight, MessageCircle, AlertTriangle, CheckCircle2 
+  Clock, ArrowRight, AlertTriangle, CheckCircle2 
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { buildWhatsAppUrl, formatDocumentationMessage } from '@/lib/whatsapp';
 
 export default function DocumentationDetailView({ service }) {
@@ -154,7 +155,7 @@ export default function DocumentationDetailView({ service }) {
               type="submit"
               className="w-full bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
             >
-              <MessageCircle className="w-4 h-4 fill-brand-dark" />
+              <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
               <span>Apply Now on WhatsApp</span>
             </button>
           </form>

@@ -4,7 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import SafeImage from '@/components/ui/SafeImage';
 import { holidayPackages, holidayCategories } from '@/data/holidays';
-import { Clock, MapPin, ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
+import { Clock, MapPin, ArrowRight, Sparkles } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { buildWhatsAppUrl, formatHolidayEnquiryMessage } from '@/lib/whatsapp';
 
 export default function HolidayPackageDirectory() {
@@ -118,7 +119,7 @@ export default function HolidayPackageDirectory() {
                   onClick={() => handleQuickEnquire(pkg)}
                   className="inline-flex items-center justify-center gap-1.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-bold px-3 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-sm active:scale-95 text-center cursor-pointer"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 fill-brand-dark" />
+                  <WhatsAppIcon className="w-3.5 h-3.5 text-brand-dark" />
                   <span>Enquire Now</span>
                 </button>
               </div>

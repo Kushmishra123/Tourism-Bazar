@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, HelpCircle, MessageCircle, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ChevronDown, HelpCircle, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { WHATSAPP_CONFIG, buildWhatsAppUrl, formatGeneralEnquiryMessage } from '@/lib/whatsapp';
 
 export default function FaqSection() {
@@ -144,7 +145,7 @@ export default function FaqSection() {
             onClick={handleCustomQuestion}
             className="inline-flex items-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold px-6 py-3 rounded-xl text-xs sm:text-sm transition-all shadow-md active:scale-95 cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 fill-brand-dark text-brand-yellow" />
+            <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
             <span>Ask Us Anything on WhatsApp</span>
           </button>
         </div>

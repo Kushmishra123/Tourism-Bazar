@@ -11,11 +11,13 @@ import {
   CheckCircle2, 
   FileCheck2, 
   ShieldCheck, 
-  MessageCircle, 
   ArrowRight,
-  ExternalLink
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { buildWhatsAppUrl, formatOfferingEnquiryMessage } from '@/lib/whatsapp';
+import { useAutoSlider } from '@/hooks/useAutoSlider';
 
 export default function CoreServicesSection() {
   const offerings = [
@@ -138,6 +140,17 @@ export default function CoreServicesSection() {
     },
   ];
 
+  const {
+    sliderRef,
+    canScrollLeft,
+    canScrollRight,
+    activeIndex,
+    scrollSlider,
+    scrollToDot,
+    containerEvents,
+    trackEvents,
+  } = useAutoSlider(offerings.length, 3200, 20);
+
   const handleEnquire = (offering) => {
     const message = formatOfferingEnquiryMessage(offering.whatsappEnquiry, offering.whatsappDetail);
     const url = buildWhatsAppUrl(message);
@@ -145,36 +158,69 @@ export default function CoreServicesSection() {
   };
 
   return (
-    <section id="services" className="py-20 sm:py-24 bg-slate-50 border-t border-slate-200/80 overflow-x-hidden">
+    <section id="services" className="py-20 sm:py-24 bg-[#F4F7FB] bg-navy-grid border-t border-slate-200/80 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/10 text-brand-navy text-xs font-black uppercase tracking-wider border border-brand-navy/15">
-            <span>HORIZON TOURISM &amp; VISAS CO.</span>
+        {/* Section Header + Slider Navigation Controls */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/10 text-brand-navy text-xs font-black uppercase tracking-wider border border-brand-navy/15">
+              <span>HORIZON TOURISM &amp; VISAS CO.</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-5xl font-black text-brand-dark tracking-tight leading-tight">
+              Cheapest Name for{' '}
+              <span className="text-brand-navy bg-gradient-to-r from-brand-navy via-brand-navy-light to-brand-navy bg-clip-text text-transparent">
+                Tourist Visa DMC
+              </span>
+            </h2>
+
+            <p className="text-base sm:text-lg text-brand-muted leading-relaxed">
+              Complete B2B &amp; retail travel solutions — instant visas, void tickets, fixed departures, and worldwide clearances.
+            </p>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-brand-dark tracking-tight leading-tight">
-            Cheapest Name for{' '}
-            <span className="text-brand-navy bg-gradient-to-r from-brand-navy via-brand-navy-light to-brand-navy bg-clip-text text-transparent">
-              Tourist Visa DMC
+          <div className="flex items-center justify-between sm:justify-end gap-4 self-stretch sm:self-start md:self-auto">
+            <span className="text-xs font-bold text-slate-500">
+              {offerings.length} Core DMC Offerings
             </span>
-          </h2>
-
-          <p className="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl mx-auto">
-            Complete B2B &amp; retail travel solutions — instant visas, void tickets, fixed departures, and worldwide clearances.
-          </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollSlider('left')}
+                disabled={!canScrollLeft}
+                aria-label="Scroll services left"
+                className="w-10 h-10 rounded-full flex items-center justify-center bg-white text-[#0C1B33] border border-slate-200 shadow-md hover:bg-[#0C1B33] hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0C1B33] cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollSlider('right')}
+                disabled={!canScrollRight}
+                aria-label="Scroll services right"
+                className="w-10 h-10 rounded-full flex items-center justify-center bg-white text-[#0C1B33] border border-slate-200 shadow-md hover:bg-[#0C1B33] hover:text-white transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0C1B33] cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* 9 Service Cards Responsive 3x3 Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {offerings.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.id}
-                className="group relative flex flex-col justify-between bg-white rounded-3xl border border-slate-200/90 border-t-[3px] border-t-[#142B50] hover:border-t-[#FACC15] shadow-sm hover:shadow-xl hover:border-brand-yellow/80 transition-all duration-300 p-6 sm:p-7 hover:-translate-y-1 overflow-hidden"
-              >
+        {/* Auto-Moving 9-Card Horizontal Carousel */}
+        <div className="relative" {...containerEvents}>
+          <div
+            ref={sliderRef}
+            {...trackEvents}
+            className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 no-scrollbar"
+          >
+            {offerings.map((service) => {
+              const Icon = service.icon;
+              return (
+                <div
+                  key={service.id}
+                  className="min-w-[86%] w-[86%] sm:min-w-[47%] sm:w-[47%] md:min-w-[47%] md:w-[47%] lg:min-w-[calc(33.333%-14px)] lg:w-[calc(33.333%-14px)] shrink-0 snap-start group relative flex flex-col justify-between bg-white rounded-3xl border border-slate-200/90 border-t-[3px] border-t-[#142B50] hover:border-t-[#FACC15] shadow-sm hover:shadow-xl hover:border-brand-yellow/80 transition-all duration-300 p-6 sm:p-7 hover:-translate-y-1 overflow-hidden"
+                >
                 {/* Top Ambient Highlight */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-brand-yellow/5 rounded-full blur-2xl pointer-events-none group-hover:bg-brand-yellow/15 transition-colors" />
 
@@ -226,7 +272,7 @@ export default function CoreServicesSection() {
                     onClick={() => handleEnquire(service)}
                     className="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-sm hover:shadow-md hover:shadow-brand-yellow/20 active:scale-98 transition-all cursor-pointer"
                   >
-                    <MessageCircle className="w-4 h-4 fill-brand-dark" />
+                    <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
                     <span>Enquire on WhatsApp</span>
                   </button>
 
@@ -241,9 +287,29 @@ export default function CoreServicesSection() {
                     </Link>
                   )}
                 </div>
-              </div>
-            );
-          })}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Interactive Pagination Dots */}
+          {offerings.length > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-3">
+              {offerings.map((svc, idx) => (
+                <button
+                  key={svc.id}
+                  type="button"
+                  onClick={() => scrollToDot(idx)}
+                  aria-label={`Go to offering ${idx + 1}: ${svc.title}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeIndex
+                      ? 'w-6 bg-[#0C1B33]'
+                      : 'w-2 bg-slate-300 hover:bg-slate-400'
+                  }`}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Bottom Guarantee Banner */}
@@ -264,7 +330,7 @@ export default function CoreServicesSection() {
             rel="noopener noreferrer"
             className="bg-brand-navy hover:bg-brand-navy-light text-white text-xs font-bold px-5 py-3 rounded-xl shrink-0 transition-colors inline-flex items-center gap-2 shadow-sm"
           >
-            <MessageCircle className="w-4 h-4 text-brand-yellow fill-brand-yellow" />
+            <WhatsAppIcon className="w-4 h-4 text-brand-yellow" />
             <span>Connect on WhatsApp</span>
           </a>
         </div>

@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import SafeImage from '@/components/ui/SafeImage';
-import { MapPin, ArrowRight, Compass, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MapPin, ArrowRight, Compass, ChevronLeft, ChevronRight } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export default function DestinationExplorerSection() {
@@ -393,7 +394,7 @@ Hi Horizon Tourism team, I would like to explore packages, flights, and visa req
                 {/* Hover CTA prompt */}
                 <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs font-bold text-slate-200 group-hover:text-white transition-colors">
                   <span className="flex items-center gap-1.5">
-                    <MessageCircle className="w-4 h-4 text-brand-yellow" />
+                    <WhatsAppIcon className="w-4 h-4 text-brand-yellow" />
                     Enquire on WhatsApp
                   </span>
                   <ArrowRight className="w-4 h-4 text-brand-yellow group-hover:translate-x-1 transition-transform" />

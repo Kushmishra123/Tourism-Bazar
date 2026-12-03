@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Clock, Calendar, ShieldCheck, ArrowRight, CheckCircle, MessageCircle, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import { Clock, Calendar, ShieldCheck, ArrowRight, CheckCircle, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { buildWhatsAppUrl, formatVisaEnquiryMessage } from '@/lib/whatsapp';
 
 export default function VisaApplyCard({ country, visa, isService, nationality = 'India' }) {
@@ -51,7 +52,7 @@ export default function VisaApplyCard({ country, visa, isService, nationality = 
           onClick={handleApplyNow}
           className="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-md hover:shadow-brand-yellow/20 active:scale-95 transition-all self-start sm:self-auto cursor-pointer"
         >
-          <MessageCircle className="w-4 h-4 fill-brand-dark" />
+          <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
           <span>Apply via WhatsApp</span>
         </button>
       </div>

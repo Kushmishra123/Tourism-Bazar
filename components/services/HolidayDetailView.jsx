@@ -4,9 +4,10 @@ import { useState } from 'react';
 import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
 import { 
-  Clock, MapPin, Check, X, Calendar, Building, MessageCircle, 
+  Clock, MapPin, Check, X, Calendar, Building, 
   Send, Sparkles, ShieldCheck, ChevronDown, ChevronUp, Share2 
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { buildWhatsAppUrl, formatHolidayEnquiryMessage } from '@/lib/whatsapp';
 
 export default function HolidayDetailView({ pkg }) {
@@ -160,7 +161,7 @@ export default function HolidayDetailView({ pkg }) {
               type="submit"
               className="w-full bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
             >
-              <MessageCircle className="w-4 h-4 fill-brand-dark" />
+              <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
               <span>Send Enquiry on WhatsApp</span>
             </button>
           </form>

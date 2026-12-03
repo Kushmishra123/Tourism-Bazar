@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Compass, PhoneCall, ChevronRight, MessageCircle, MapPin } from 'lucide-react';
+import { Menu, X, Compass, PhoneCall, ChevronRight, MapPin } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { WHATSAPP_CONFIG, buildWhatsAppUrl, formatGeneralEnquiryMessage } from '@/lib/whatsapp';
 
 export default function Header() {
@@ -120,7 +121,7 @@ export default function Header() {
               onClick={handleWhatsAppEnquiry}
               className="hidden sm:inline-flex items-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black shadow-md hover:shadow-brand-yellow/30 transition-all cursor-pointer active:scale-95"
             >
-              <MessageCircle className="w-4 h-4 fill-brand-dark" />
+              <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
               <span>Enquire on WhatsApp</span>
             </button>
 
@@ -183,7 +184,7 @@ export default function Header() {
                   }}
                   className="w-full bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark py-3 px-4 rounded-xl font-black text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 fill-brand-dark" />
+                  <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
                   <span>Enquire on WhatsApp</span>
                 </button>
 

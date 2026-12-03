@@ -4,7 +4,8 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import SafeImage from '@/components/ui/SafeImage';
 import { holidayPackages } from '@/data/holidays';
-import { Clock, MapPin, ArrowRight, MessageCircle, Sparkles, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Clock, MapPin, ArrowRight, Sparkles, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { buildWhatsAppUrl, formatHolidayEnquiryMessage } from '@/lib/whatsapp';
 
 export default function FeaturedHolidaysSection() {
@@ -318,7 +319,7 @@ export default function FeaturedHolidaysSection() {
                       onClick={() => handleEnquire(pkg)}
                       className="inline-flex items-center justify-center gap-1.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold px-3 py-2.5 rounded-xl text-xs transition-all shadow-sm active:scale-95 text-center cursor-pointer"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 fill-brand-dark" />
+                      <WhatsAppIcon className="w-3.5 h-3.5 text-brand-dark" />
                       <span>Enquire Now</span>
                     </button>
                   </div>
@@ -364,7 +365,7 @@ export default function FeaturedHolidaysSection() {
             }}
             className="inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-navy-light text-brand-yellow px-5 py-3 rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4 text-brand-yellow" />
             <span>Customize on WhatsApp</span>
           </button>
         </div>

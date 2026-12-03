@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { nationalities, getVisasForNationality } from '@/data/countries';
 import VisaApplyCard from '@/components/services/VisaApplyCard';
-import { Flag, ShieldCheck, MessageCircle } from 'lucide-react';
+import { Flag, ShieldCheck } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { buildWhatsAppUrl, formatVisaEnquiryMessage } from '@/lib/whatsapp';
 
 export default function CountryVisaMatrix({ country }) {
@@ -80,7 +81,7 @@ export default function CountryVisaMatrix({ country }) {
             onClick={handleAssessmentRequest}
             className="bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold px-4 py-2.5 rounded-xl shrink-0 inline-flex items-center gap-2 shadow-sm cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 fill-brand-dark" />
+            <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
             <span>Request Assessment</span>
           </button>
         </div>
@@ -100,7 +101,7 @@ export default function CountryVisaMatrix({ country }) {
             onClick={handleAssessmentRequest}
             className="inline-flex items-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold px-6 py-3 rounded-xl text-sm shadow-md cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 fill-brand-dark" />
+            <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
             <span>Check Eligibility on WhatsApp</span>
           </button>
         </div>

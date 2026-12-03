@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { validateContactForm } from '@/lib/validation';
 import { buildWhatsAppUrl, formatGeneralEnquiryMessage } from '@/lib/whatsapp';
-import { Send, CheckCircle2, MessageCircle } from 'lucide-react';
+import { Send, CheckCircle2 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -145,7 +146,7 @@ export default function ContactForm() {
         type="submit"
         className="w-full bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold text-base py-4 px-6 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
       >
-        <MessageCircle className="w-5 h-5 fill-brand-dark" />
+        <WhatsAppIcon className="w-5 h-5 text-brand-dark" />
         <span>Continue on WhatsApp</span>
       </button>
 

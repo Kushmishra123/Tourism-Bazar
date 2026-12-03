@@ -1,6 +1,7 @@
 'use client';
 
-import { MessageCircle, PhoneCall, ShieldCheck } from 'lucide-react';
+import { PhoneCall, ShieldCheck } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { WHATSAPP_CONFIG, buildWhatsAppUrl, formatGeneralEnquiryMessage } from '@/lib/whatsapp';
 
 export default function FinalCtaSection() {
@@ -45,7 +46,7 @@ export default function FinalCtaSection() {
             onClick={handleWhatsAppClick}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark px-8 py-4 rounded-xl text-base font-extrabold shadow-xl hover:shadow-brand-yellow/30 transition-all duration-200 active:scale-95 cursor-pointer"
           >
-            <MessageCircle className="w-5 h-5 fill-brand-dark text-brand-yellow" />
+            <WhatsAppIcon className="w-5 h-5 text-brand-dark" />
             <span>Contact Us on WhatsApp</span>
           </button>
 

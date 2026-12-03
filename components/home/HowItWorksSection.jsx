@@ -1,6 +1,7 @@
 'use client';
 
-import { Share2, Compass, CheckCircle2, Headphones, ArrowRight, MessageCircle } from 'lucide-react';
+import { Share2, Compass, CheckCircle2, Headphones, ArrowRight } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { WHATSAPP_CONFIG, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export default function HowItWorksSection() {
@@ -114,7 +115,7 @@ export default function HowItWorksSection() {
             onClick={handleStartPlanning}
             className="inline-flex items-center gap-2.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark px-7 py-3.5 rounded-xl text-sm font-extrabold shadow-md hover:shadow-brand-yellow/30 transition-all active:scale-95 cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 fill-brand-dark" />
+            <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
             <span>Start Step 01: Share Your Plan on WhatsApp</span>
             <ArrowRight className="w-4 h-4" />
           </button>

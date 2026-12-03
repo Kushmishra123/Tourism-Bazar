@@ -1,6 +1,7 @@
 'use client';
 
-import { Plane, ArrowRight, MessageCircle, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Plane, ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { WHATSAPP_CONFIG, buildWhatsAppUrl } from '@/lib/whatsapp';
 
 export default function BoardingPassBanner() {
@@ -186,7 +187,7 @@ Hi Horizon Tourism team, I would like to turn my travel idea into reality. Pleas
                   onClick={handleBoardingPassClick}
                   className="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-black py-3 sm:py-3.5 px-4 rounded-xl text-xs sm:text-sm shadow-md hover:shadow-brand-yellow/40 transition-all duration-200 active:scale-95 cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 fill-brand-dark text-brand-yellow" />
+                  <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
                   <span>Claim Pass on WhatsApp</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>

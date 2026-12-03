@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { MessageCircle, X, ChevronUp, Plane, Globe2, Palmtree, Moon, Send, Sparkles } from 'lucide-react';
+import { X, Sparkles } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { WHATSAPP_CONFIG, buildWhatsAppUrl, formatGeneralEnquiryMessage } from '@/lib/whatsapp';
 
 export default function FloatingWhatsApp() {
@@ -119,7 +120,7 @@ export default function FloatingWhatsApp() {
                 onClick={handleOpenDirectChat}
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white py-3 px-4 rounded-xl text-xs sm:text-sm font-bold shadow-md hover:shadow-[#25D366]/30 transition-all cursor-pointer active:scale-95"
               >
-                <MessageCircle className="w-4 h-4 fill-white" />
+                <WhatsAppIcon className="w-4 h-4 text-white" />
                 <span>Start Direct WhatsApp Chat</span>
               </button>
               <p className="text-[10px] text-center text-slate-400 mt-2">
@@ -163,7 +164,7 @@ export default function FloatingWhatsApp() {
                 1
               </span>
             </span>
-            <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 fill-white text-[#25D366]" />
+            <WhatsAppIcon className="w-6 h-6 text-white" />
           </button>
         </div>
       )}

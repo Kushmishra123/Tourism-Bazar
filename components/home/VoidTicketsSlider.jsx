@@ -5,7 +5,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowRight,
-  MessageCircle,
   Plane,
   Hotel,
   RefreshCw,
@@ -14,6 +13,7 @@ import {
   CheckCircle2,
   Globe2,
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { VOID_TICKET_SERVICES } from '@/data/voidServices';
 import { buildWhatsAppUrl, formatVoidServiceMessage } from '@/lib/whatsapp';
 import { useAutoSlider } from '@/hooks/useAutoSlider';
@@ -207,7 +207,7 @@ export default function VoidTicketsSlider() {
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold py-3.5 px-5 rounded-xl text-sm shadow-md hover:shadow-brand-yellow/25 active:scale-[0.99] transition-all"
                     >
-                      <MessageCircle className="w-4 h-4 fill-brand-dark" />
+                      <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
                       <span>Get Quote on WhatsApp</span>
                       <ArrowRight className="w-4 h-4" />
                     </a>

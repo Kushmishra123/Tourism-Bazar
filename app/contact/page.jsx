@@ -1,7 +1,7 @@
 import ContactForm from '@/components/forms/ContactForm';
 import { buildMetadata } from '@/lib/seo';
 import { WHATSAPP_CONFIG } from '@/lib/whatsapp';
-import { Phone, Mail, MapPin, Clock, MessageCircle, ShieldCheck, Compass } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, ShieldCheck, Compass } from 'lucide-react';
 
 export const metadata = buildMetadata({
   title: "Contact Us | Horizon Tourism & Visas Co.",

@@ -1,6 +1,7 @@
 'use client';
 
-import { Plane, Hotel, RefreshCw, TicketCheck, MessageCircle, ArrowRight, Globe2, CheckCircle2 } from 'lucide-react';
+import { Plane, Hotel, RefreshCw, TicketCheck, ArrowRight, Globe2, CheckCircle2 } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { VOID_TICKET_SERVICES } from '@/data/voidServices';
 import { buildWhatsAppUrl, formatVoidServiceMessage } from '@/lib/whatsapp';
 
@@ -124,7 +125,7 @@ export default function VoidTicketServicesGrid() {
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold py-3.5 px-5 rounded-xl text-sm shadow-md hover:shadow-brand-yellow/25 active:scale-[0.99] transition-all"
                 >
-                  <MessageCircle className="w-4 h-4 fill-brand-dark" />
+                  <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
                   <span>Get Quote on WhatsApp</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>

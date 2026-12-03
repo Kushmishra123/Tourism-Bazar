@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import SafeImage from '@/components/ui/SafeImage';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { 
   Plane, 
   Globe2, 
@@ -11,7 +12,6 @@ import {
   Users, 
   MapPin, 
   ArrowRight, 
-  MessageCircle, 
   ShieldCheck, 
   CheckCircle2, 
   Sparkles,
@@ -497,7 +497,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                     type="submit"
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark py-4 px-6 rounded-xl text-base font-black shadow-lg hover:shadow-brand-yellow/30 transition-all duration-200 active:scale-[0.99] cursor-pointer"
                   >
-                    <MessageCircle className="w-5 h-5 fill-brand-dark" />
+                    <WhatsAppIcon className="w-5 h-5 text-brand-dark" />
                     <span>Get Quote on WhatsApp</span>
                     <ArrowRight className="w-5 h-5" />
                   </button>
@@ -634,7 +634,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                     type="submit"
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark py-4 px-6 rounded-xl text-base font-black shadow-lg hover:shadow-brand-yellow/30 transition-all duration-200 active:scale-[0.99] cursor-pointer"
                   >
-                    <MessageCircle className="w-5 h-5 fill-brand-dark" />
+                    <WhatsAppIcon className="w-5 h-5 text-brand-dark" />
                     <span>Get Quote on WhatsApp</span>
                     <ArrowRight className="w-5 h-5" />
                   </button>
@@ -1071,7 +1071,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                     type="submit"
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark py-4 px-6 rounded-xl text-base font-black shadow-lg hover:shadow-brand-yellow/30 transition-all duration-200 active:scale-[0.99] cursor-pointer"
                   >
-                    <MessageCircle className="w-5 h-5 fill-brand-dark" />
+                    <WhatsAppIcon className="w-5 h-5 text-brand-dark" />
                     <span>Get Quote on WhatsApp</span>
                     <ArrowRight className="w-5 h-5" />
                   </button>
@@ -1276,7 +1276,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                     type="submit"
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark py-4 px-6 rounded-xl text-base font-black shadow-lg hover:shadow-brand-yellow/30 transition-all duration-200 active:scale-[0.99] cursor-pointer"
                   >
-                    <MessageCircle className="w-5 h-5 fill-brand-dark" />
+                    <WhatsAppIcon className="w-5 h-5 text-brand-dark" />
                     <span>Get Quote on WhatsApp</span>
                     <ArrowRight className="w-5 h-5" />
                   </button>

@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Compass, Phone, Mail, MapPin, MessageCircle, Clock, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Compass, Phone, Mail, MapPin, Clock, ShieldCheck, ArrowRight } from 'lucide-react';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { WHATSAPP_CONFIG, buildWhatsAppUrl, formatGeneralEnquiryMessage } from '@/lib/whatsapp';
 
 export default function Footer() {
@@ -68,7 +69,7 @@ export default function Footer() {
                   onClick={handleWhatsAppClick}
                   className="inline-flex items-center gap-2.5 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-bold px-4 py-2.5 rounded-lg text-sm transition-all shadow-md active:scale-95 cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 fill-brand-dark" />
+                  <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
                   <span>Chat on WhatsApp</span>
                 </button>
               </div>
