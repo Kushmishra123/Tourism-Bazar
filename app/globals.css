@@ -1,9 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    --font-inter: 'Inter';
+    --font-jakarta: 'Plus Jakarta Sans';
     --brand-navy: #142B50;
     --brand-navy-dark: #0C1B33;
     --brand-yellow: #FACC15;

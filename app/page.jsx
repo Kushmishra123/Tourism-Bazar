@@ -5,8 +5,6 @@ import VoidTicketsSlider from '@/components/home/VoidTicketsSlider';
 import FeaturedHolidaysSection from '@/components/home/FeaturedHolidaysSection';
 import DestinationExplorerSection from '@/components/home/DestinationExplorerSection';
 import CoreServicesSection from '@/components/home/CoreServicesSection';
-import HowItWorksSection from '@/components/home/HowItWorksSection';
-import WhyChooseUsSection from '@/components/home/WhyChooseUsSection';
 import DocumentationPreviewSection from '@/components/home/DocumentationPreviewSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import FaqSection from '@/components/home/FaqSection';
@@ -30,19 +28,13 @@ export default function HomePage() {
       {/* 5. DEALS & PACKAGES CAROUSEL (WITH CATEGORY PILLS) */}
       <FeaturedHolidaysSection />
 
-      {/* 5. DESTINATION EXPLORER GRID (DOMESTIC & INTERNATIONAL TABS) */}
+      {/* 6. DESTINATION EXPLORER SLIDER (DOMESTIC & INTERNATIONAL TABS) */}
       <DestinationExplorerSection />
 
-      {/* 6. FOUR CORE SERVICES OVERVIEW */}
+      {/* 7. CORE SERVICES & DMC OFFERINGS SLIDER */}
       <CoreServicesSection />
 
-      {/* 7. 4-STEP "HOW IT WORKS" PROCESS */}
-      <HowItWorksSection />
-
-      {/* 8. WHY CHOOSE US / VALUE PROPOSITIONS */}
-      <WhyChooseUsSection />
-
-      {/* 9. TRAVEL DOCUMENTATION (OTB, POE, HOTEL VOUCHERS) */}
+      {/* 8. TRAVEL DOCUMENTATION (OTB, POE, HOTEL VOUCHERS) */}
       <DocumentationPreviewSection />
 
       {/* 10. CUSTOMER TESTIMONIALS & REVIEWS */}
