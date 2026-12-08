@@ -3,12 +3,10 @@ import TrustStatsSection from '@/components/home/TrustStatsSection';
 import TrendingVisasSlider from '@/components/home/TrendingVisasSlider';
 import VoidTicketsSlider from '@/components/home/VoidTicketsSlider';
 import FeaturedHolidaysSection from '@/components/home/FeaturedHolidaysSection';
-import DestinationExplorerSection from '@/components/home/DestinationExplorerSection';
 import CoreServicesSection from '@/components/home/CoreServicesSection';
 import DocumentationPreviewSection from '@/components/home/DocumentationPreviewSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import FaqSection from '@/components/home/FaqSection';
-import FinalCtaSection from '@/components/home/FinalCtaSection';
 
 export default function HomePage() {
   return (
@@ -28,10 +26,7 @@ export default function HomePage() {
       {/* 5. DEALS & PACKAGES CAROUSEL (WITH CATEGORY PILLS) */}
       <FeaturedHolidaysSection />
 
-      {/* 6. DESTINATION EXPLORER SLIDER (DOMESTIC & INTERNATIONAL TABS) */}
-      <DestinationExplorerSection />
-
-      {/* 7. CORE SERVICES & DMC OFFERINGS SLIDER */}
+      {/* 6. CORE SERVICES & DMC OFFERINGS SLIDER */}
       <CoreServicesSection />
 
       {/* 8. TRAVEL DOCUMENTATION (OTB, POE, HOTEL VOUCHERS) */}
@@ -42,9 +37,6 @@ export default function HomePage() {
 
       {/* 11. EXPANDABLE FAQ ACCORDION (VALIDITY, TIMELINES, SECURITY) */}
       <FaqSection />
-
-      {/* 12. FINAL HIGH-CONVERTING WHATSAPP CTA */}
-      <FinalCtaSection />
     </>
   );
 }
