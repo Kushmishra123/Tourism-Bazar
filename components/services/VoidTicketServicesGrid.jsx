@@ -2,6 +2,7 @@
 
 import { Plane, Hotel, RefreshCw, TicketCheck, ArrowRight, Globe2, CheckCircle2 } from 'lucide-react';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
+import SafeImage from '@/components/ui/SafeImage';
 import { VOID_TICKET_SERVICES } from '@/data/voidServices';
 import { buildWhatsAppUrl, formatVoidServiceMessage } from '@/lib/whatsapp';
 
@@ -37,34 +38,50 @@ export default function VoidTicketServicesGrid() {
           return (
             <div
               key={service.id}
-              className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-yellow/80 transition-all duration-300 flex flex-col justify-between space-y-5"
+              className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-yellow/80 transition-all duration-300 flex flex-col h-full"
             >
-              <div className="space-y-4">
-                {/* Top Header */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#0C1B33] text-[#FACC15] flex items-center justify-center shadow-md shrink-0">
+              {/* Fixed-Height Image Header + Dark Navy Gradient Overlay */}
+              <div className="h-48 sm:h-52 shrink-0 flex flex-col justify-between relative overflow-hidden p-5 sm:p-6 bg-[#0C1B33] text-white border-b-2 border-[#FACC15]/70">
+                <SafeImage
+                  src={service.coverImage}
+                  alt={service.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover w-full h-full"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/95 via-[#0C1B33]/75 to-[#0C1B33]/45" />
+
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-[#FACC15] text-[#0C1B33] flex items-center justify-center shadow-md shrink-0">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <span className="bg-brand-yellow/20 text-brand-dark border border-brand-yellow/40 text-xs font-extrabold px-3 py-1 rounded-full text-right">
+                  <span className="bg-[#FACC15] text-[#0C1B33] text-xs font-extrabold px-3 py-1 rounded-full text-right shadow-sm">
                     {service.badge}
                   </span>
                 </div>
 
-                <div>
-                  <h3 className="text-lg sm:text-xl font-black text-brand-dark leading-snug">
+                <div className="relative z-10 space-y-1">
+                  <h3 className="text-lg sm:text-xl font-black text-white leading-snug line-clamp-1 drop-shadow-sm">
                     {service.title}
                   </h3>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-2">
+                    {service.highlights[0]}
+                  </p>
                 </div>
+              </div>
 
+              <div className="p-6 sm:p-7 space-y-4 flex-1">
                 {/* Highlights */}
-                <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
-                  {service.highlights.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span className="leading-relaxed font-medium">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                {service.highlights.length > 1 && (
+                  <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+                    {service.highlights.slice(1).map((item, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span className="leading-relaxed font-medium">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 {/* Region Breakdown (Card 1) */}
                 {service.regions && (
@@ -118,7 +135,7 @@ export default function VoidTicketServicesGrid() {
               </div>
 
               {/* Direct WhatsApp CTA */}
-              <div className="pt-2 border-t border-slate-100">
+              <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2 border-t border-slate-100 mt-auto">
                 <a
                   href={whatsappUrl}
                   target="_blank"

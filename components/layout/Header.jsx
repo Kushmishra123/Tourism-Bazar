@@ -18,9 +18,9 @@ export default function Header() {
 
   const navLinks = [
     { name: 'Home', href: '/' },
+    { name: 'Void Ticket', href: '/void-ticket' },
     { name: 'Visa Services', href: '/visas' },
     { name: 'Holidays', href: '/holidays' },
-    { name: 'Void Ticket', href: '/void-ticket' },
     { name: 'Documentation', href: '/documentation' },
     { name: 'Contact Us', href: '/contact' },
   ];

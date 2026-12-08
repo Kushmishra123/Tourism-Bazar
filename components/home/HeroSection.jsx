@@ -27,7 +27,7 @@ import { countries, nationalities, getCountriesForNationality, getVisasForNation
 import { VOID_TICKET_SERVICES } from '@/data/voidServices';
 
 export default function HeroSection() {
-  const [activeTab, setActiveTab] = useState('visas');
+  const [activeTab, setActiveTab] = useState('void-ticket');
 
   // Pill Sub-options state per tab
   const [voidServiceId, setVoidServiceId] = useState('live-pnr-dummy');
@@ -282,11 +282,11 @@ _Please assist with documentation verification, airline clearance, and requireme
     window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
   };
 
-  // Top Row Tab Definitions (Strict Sequence: Visas, Holidays, Void Ticket, Documentation)
+  // Top Row Tab Definitions (Strict Sequence: Void Ticket, Visas, Holidays, Documentation)
   const tabs = [
+    { id: 'void-ticket', label: 'Void Ticket', icon: Plane },
     { id: 'visas', label: 'Visas', icon: Globe2 },
     { id: 'holidays', label: 'Holidays', icon: Palmtree },
-    { id: 'void-ticket', label: 'Void Ticket', icon: Plane },
     { id: 'documentation', label: 'Documentation', icon: FileCheck2 },
   ];
 

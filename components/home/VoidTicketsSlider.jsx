@@ -14,6 +14,7 @@ import {
   Globe2,
 } from 'lucide-react';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
+import SafeImage from '@/components/ui/SafeImage';
 import { VOID_TICKET_SERVICES } from '@/data/voidServices';
 import { buildWhatsAppUrl, formatVoidServiceMessage } from '@/lib/whatsapp';
 import { useAutoSlider } from '@/hooks/useAutoSlider';
@@ -93,7 +94,7 @@ export default function VoidTicketsSlider() {
           <div
             ref={sliderRef}
             {...trackEvents}
-            className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 no-scrollbar"
+            className="flex items-stretch gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 no-scrollbar"
           >
             {VOID_TICKET_SERVICES.map((service) => {
               const Icon = SERVICE_ICONS[service.id] || Plane;
@@ -107,30 +108,41 @@ export default function VoidTicketsSlider() {
               return (
                 <div
                   key={service.id}
-                  className="min-w-[88%] w-[88%] md:min-w-[48%] md:w-[48%] lg:min-w-[calc(50%-10px)] lg:w-[calc(50%-10px)] shrink-0 snap-start bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-brand-yellow shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                  className="group min-w-[88%] w-[88%] md:min-w-[48%] md:w-[48%] lg:min-w-[calc(50%-10px)] lg:w-[calc(50%-10px)] shrink-0 snap-start bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-brand-yellow shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between self-stretch h-auto min-h-[470px] sm:min-h-[490px]"
                 >
-                  <div>
-                    {/* Dark Navy Gradient Header Strip */}
-                    <div className="bg-gradient-to-br from-[#07101E] via-[#0C1B33] to-[#1B3B6F] text-white p-5 sm:p-6 space-y-2 border-b-2 border-[#FACC15]/60">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="w-11 h-11 rounded-2xl bg-[#FACC15] text-[#0C1B33] flex items-center justify-center shadow-md shrink-0">
-                          <Icon className="w-6 h-6 stroke-[2.2]" />
-                        </div>
-                        <span className="bg-[#FACC15] text-[#0C1B33] text-[11px] font-black uppercase tracking-wide px-3 py-1 rounded-full shadow-sm">
-                          {service.badge}
-                        </span>
-                      </div>
+                  {/* Fixed-Height Image Header + Dark Navy Gradient Overlay */}
+                  <div className="h-48 shrink-0 flex flex-col justify-between relative overflow-hidden p-5 sm:p-6 bg-[#0C1B33] text-white border-b-2 border-[#FACC15]/70">
+                    <SafeImage
+                      src={service.coverImage}
+                      alt={service.title}
+                      fill
+                      sizes="(max-width: 768px) 88vw, 50vw"
+                      className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0C1B33]/95 via-[#0C1B33]/75 to-[#0C1B33]/45" />
 
-                      <h3 className="text-lg sm:text-xl font-black text-white tracking-tight pt-1">
+                    <div className="relative z-10 flex items-start justify-between gap-3">
+                      <div className="w-11 h-11 rounded-2xl bg-[#FACC15] text-[#0C1B33] flex items-center justify-center shadow-md shrink-0">
+                        <Icon className="w-6 h-6 stroke-[2.2]" />
+                      </div>
+                      <span className="bg-[#FACC15] text-[#0C1B33] text-[11px] font-black uppercase tracking-wide px-3 py-1 rounded-full shadow-sm text-right">
+                        {service.badge}
+                      </span>
+                    </div>
+
+                    <div className="relative z-10 space-y-1">
+                      <h3 className="text-lg sm:text-xl font-black text-white tracking-tight leading-snug line-clamp-1 drop-shadow-sm">
                         {service.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed line-clamp-2">
                         {service.highlights[0]}
                       </p>
                     </div>
+                  </div>
 
-                    {/* Crisp White Body */}
-                    <div className="p-5 sm:p-6 space-y-4">
+                  {/* Crisp White Body */}
+                  <div className="flex-1 flex flex-col justify-between p-5 sm:p-6">
+                    <div className="space-y-4">
                       {/* Secondary Highlights if multiple */}
                       {service.highlights.length > 1 && (
                         <ul className="space-y-1.5 text-xs text-slate-700">
@@ -197,20 +209,20 @@ export default function VoidTicketsSlider() {
                         </div>
                       )}
                     </div>
-                  </div>
 
-                  {/* Card Bottom WhatsApp CTA */}
-                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2">
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold py-3.5 px-5 rounded-xl text-sm shadow-md hover:shadow-brand-yellow/25 active:scale-[0.99] transition-all"
-                    >
-                      <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
-                      <span>Get Quote on WhatsApp</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
+                    {/* Card Bottom WhatsApp CTA */}
+                    <div className="mt-auto pt-4">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellow-hover text-brand-dark font-extrabold py-3.5 px-5 rounded-xl text-sm shadow-md hover:shadow-brand-yellow/25 active:scale-[0.99] transition-all"
+                      >
+                        <WhatsAppIcon className="w-4 h-4 text-brand-dark" />
+                        <span>Get Quote on WhatsApp</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               );
