@@ -399,9 +399,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                   <div className="inline-flex items-center gap-1.5 text-xs text-blue-700 bg-blue-50 px-3 py-1.5 rounded-full font-semibold border border-blue-200">
                     <Globe2 className="w-4 h-4 text-blue-600 shrink-0" />
                     <span>
-                      {visaForm.nationality === 'Africa'
-                        ? '29 Countries • On Request / Embassy Assessment'
-                        : `${eligibleCountries.length} Countries Eligible for ${visaForm.nationality}`}
+                      {`${eligibleCountries.length} Countries Eligible for ${visaForm.nationality}`}
                     </span>
                   </div>
                 </div>
@@ -409,7 +407,7 @@ _Please assist with documentation verification, airline clearance, and requireme
                 {visaForm.nationality === 'Africa' && (
                   <div className="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs text-amber-900 font-semibold flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>African Passport Holders: All 29 standard destinations are available on an &ldquo;On Request / Embassy Assessment&rdquo; basis.</span>
+                    <span>African Passport Holders: 9 E-Visa &amp; Arrival Card destinations available online. Other destinations are available on an &ldquo;On Request / Embassy Assessment&rdquo; basis.</span>
                   </div>
                 )}
 

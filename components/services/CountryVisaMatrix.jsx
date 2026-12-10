@@ -64,8 +64,8 @@ export default function CountryVisaMatrix({ country }) {
         </div>
       </div>
 
-      {/* Africa Advisory Note */}
-      {selectedNationality === 'Africa' && (
+      {/* Africa Advisory Note (shown when country is not in the direct Africa E-Visa matrix) */}
+      {selectedNationality === 'Africa' && options.length === 0 && (
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-amber-900">
           <div className="space-y-1">
             <p className="font-bold text-sm flex items-center gap-2 text-amber-800">
@@ -146,9 +146,7 @@ export default function CountryVisaMatrix({ country }) {
                     <span>⚡ Special Services</span>
                   </div>
                   <h2 className="text-2xl font-bold text-brand-dark">
-                    {selectedNationality === 'Africa'
-                      ? 'Embassy Assessment Service'
-                      : 'Clearances, Arrival Cards & Extensions'}
+                    Clearances, Arrival Cards &amp; Extensions
                   </h2>
                   <p className="text-xs text-brand-muted">
                     Pre-arrival registrations, arrival cards, ETA authorizations &amp; extensions.

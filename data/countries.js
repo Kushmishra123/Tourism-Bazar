@@ -2,7 +2,7 @@
  * Nationality-Wise Visa & Clearance Matrix
  * Horizon Tourism & Visas Co.
  * Supports: India (29 Countries), Bangladesh (11 Countries), Nepal (16 Countries),
- * Sri Lanka (16 Countries), and Africa (29 Countries - On Request / Embassy Assessment)
+ * Sri Lanka (16 Countries), and Africa (9 Countries - E-Visa Services)
  */
 
 export const nationalities = ['India', 'Bangladesh', 'Nepal', 'Sri Lanka', 'Africa'];
@@ -91,12 +91,13 @@ const rawCountries = [
       'Confirmed return flight itinerary & hotel bookings',
       'Bank statements and employment/business proof',
     ],
-    importantNotes: 'Eligible across India, Bangladesh, Nepal, and Sri Lanka passport holders.',
+    importantNotes: 'Eligible across India, Bangladesh, Nepal, Sri Lanka, and Africa passport holders.',
     matrix: {
       India: ['Tourist Visa – 30 Days'],
       Bangladesh: ['Tourist – Single, 30 D'],
       Nepal: ['Tourist – Single, 30 D'],
       'Sri Lanka': ['Tourist – Single, 30 D'],
+      Africa: ['Tourist – Single, 30 D'],
     },
   },
   {
@@ -175,6 +176,7 @@ const rawCountries = [
       Bangladesh: ['Tourist – Single, 30 D'],
       Nepal: ['Tourist – Single, 30 D'],
       'Sri Lanka': ['Tourist – Single, 30 D'],
+      Africa: ['Tourist – Single, 30 D'],
     },
   },
   {
@@ -289,6 +291,7 @@ const rawCountries = [
       Bangladesh: ['Tourist – Single, 30 D', 'Arrival Card'],
       Nepal: ['Tourist – Single, 30 D', 'Arrival Card'],
       'Sri Lanka': ['Tourist – Single, 30 D', 'Arrival Card'],
+      Africa: ['Tourist – Single, 30 D', 'Arrival Card'],
     },
   },
   {
@@ -355,6 +358,7 @@ const rawCountries = [
       Bangladesh: ['Tourist – Single, 30 D'],
       Nepal: ['Tourist – Single, 30 D'],
       'Sri Lanka': ['Tourist – Single, 30 D'],
+      Africa: ['Tourist – Single, 30 D'],
     },
   },
   {
@@ -494,6 +498,7 @@ const rawCountries = [
       Bangladesh: ['Tourist – Single, 30 D'],
       Nepal: ['Tourist – Single, 30 D'],
       'Sri Lanka': ['Tourist – Single, 30 D'],
+      Africa: ['Tourist – Single, 30 D'],
     },
   },
   {
@@ -612,7 +617,7 @@ const rawCountries = [
       'Passport scan with minimum 6 months validity',
       'Digital photo & itinerary details',
     ],
-    importantNotes: 'Available across India, Bangladesh, Nepal, and Sri Lanka passports.',
+    importantNotes: 'Available across India, Bangladesh, Nepal, Sri Lanka, and Africa passports.',
     matrix: {
       India: [
         'Tourist E-Visa – Single, 30 D',
@@ -621,6 +626,7 @@ const rawCountries = [
       Bangladesh: ['Tourist – Single, 30 D', 'Multiple Entry, 30 D'],
       Nepal: ['Tourist – Single, 30 D', 'Multiple Entry, 30 D'],
       'Sri Lanka': ['Tourist – Single, 30 D', 'Multiple Entry, 30 D'],
+      Africa: ['Tourist – Single, 30 D', 'Multiple Entry, 30 D'],
     },
   },
   {
@@ -645,6 +651,7 @@ const rawCountries = [
       Bangladesh: ['Tourist – Single, 30 D'],
       Nepal: ['Tourist – Single, 30 D'],
       'Sri Lanka': ['Tourist – Single, 30 D'],
+      Africa: ['Tourist – Single, 30 D'],
     },
   },
   {
@@ -672,6 +679,7 @@ const rawCountries = [
       Bangladesh: ['Tourist – Single, 30 D', 'Arrival Card'],
       Nepal: ['Tourist – Single, 30 D', 'Arrival Card'],
       'Sri Lanka': ['Tourist – Single, 30 D', 'Arrival Card'],
+      Africa: ['Tourist – Single, 30 D', 'Arrival Card'],
     },
   },
   {
@@ -779,6 +787,7 @@ const rawCountries = [
         'Single Entry, 90 D',
         'Multiple Entry, 90 D',
       ],
+      Africa: ['Tourist – Single, 30 D', 'Multiple Entry, 30 D'],
     },
   },
 ];
@@ -786,7 +795,7 @@ const rawCountries = [
 export const countries = rawCountries.map((country) => {
   const visasByNationality = {};
 
-  ['India', 'Bangladesh', 'Nepal', 'Sri Lanka'].forEach((nat) => {
+  ['India', 'Bangladesh', 'Nepal', 'Sri Lanka', 'Africa'].forEach((nat) => {
     const titles = country.matrix[nat];
     if (titles && titles.length > 0) {
       visasByNationality[nat] = titles.map((t, idx) =>
@@ -794,20 +803,6 @@ export const countries = rawCountries.map((country) => {
       );
     }
   });
-
-  // Africa displays the 29 standard countries with an "On Request / Embassy Assessment" option & note
-  visasByNationality.Africa = [
-    {
-      id: `${country.slug}-africa-assessment`,
-      title: 'On Request / Embassy Assessment',
-      category: 'service',
-      type: 'Embassy Assessment',
-      entryType: 'Case-by-Case Review',
-      stayDuration: 'Assessed per Embassy',
-      processingTime: 'Customized Assessment',
-      description: `Visa eligibility, consular rules, and dossier requirements for African passport holders traveling to ${country.name} are assessed on request.`,
-    },
-  ];
 
   const defaultIndiaVisas = visasByNationality.India || [];
 
@@ -820,10 +815,10 @@ export const countries = rawCountries.map((country) => {
 
 /**
  * Returns eligible countries for the chosen nationality.
- * India & Africa return all 29 standard countries; Bangladesh (11), Nepal (16), Sri Lanka (16) return their exact subsets.
+ * India returns all 29 standard countries; Bangladesh (11), Nepal (16), Sri Lanka (16), and Africa (9) return their exact subsets.
  */
 export function getCountriesForNationality(nationality = 'India') {
-  if (nationality === 'Africa' || !nationality) {
+  if (!nationality) {
     return countries;
   }
   return countries.filter(
@@ -836,8 +831,5 @@ export function getCountriesForNationality(nationality = 'India') {
  */
 export function getVisasForNationality(country, nationality = 'India') {
   if (!country) return [];
-  if (nationality === 'Africa') {
-    return country.visasByNationality?.Africa || [];
-  }
   return country.visasByNationality?.[nationality] || [];
 }

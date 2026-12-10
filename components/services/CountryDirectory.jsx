@@ -78,8 +78,8 @@ export default function CountryDirectory() {
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <strong className="font-bold">Africa Passport Holders — On Request / Embassy Assessment:</strong>{' '}
-              Displaying all 29 standard destination countries. Visa eligibility, timelines, and dossier requirements are assessed per destination embassy.
+              <strong className="font-bold">Africa Passport Holders — E-Visa Services:</strong>{' '}
+              Displaying 9 E-Visa &amp; Arrival Card destination countries available online. Other destinations are available on an On Request / Embassy Assessment basis.
             </div>
           </div>
         )}
@@ -176,30 +176,20 @@ export default function CountryDirectory() {
                 {/* Content */}
                 <div className="p-4 flex flex-col flex-grow justify-between space-y-3">
                   <p className="text-xs text-brand-muted line-clamp-2 leading-relaxed">
-                    {selectedNationality === 'Africa'
-                      ? 'On Request / Embassy Assessment — Custom visa eligibility & document review.'
-                      : country.highlight || country.overview}
+                    {country.highlight || country.overview}
                   </p>
 
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-navy group-hover:text-brand-yellow-dark">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      {selectedNationality === 'Africa' ? (
-                        <span className="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded text-[11px] font-bold">
-                          On Request / Assessment
+                      {visaCount > 0 && (
+                        <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[11px] font-medium">
+                          {visaCount} {visaCount === 1 ? 'Visa' : 'Visas'}
                         </span>
-                      ) : (
-                        <>
-                          {visaCount > 0 && (
-                            <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[11px] font-medium">
-                              {visaCount} {visaCount === 1 ? 'Visa' : 'Visas'}
-                            </span>
-                          )}
-                          {serviceCount > 0 && (
-                            <span className="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[11px] font-bold">
-                              +{serviceCount} {serviceCount === 1 ? 'Service' : 'Services'}
-                            </span>
-                          )}
-                        </>
+                      )}
+                      {serviceCount > 0 && (
+                        <span className="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[11px] font-bold">
+                          +{serviceCount} {serviceCount === 1 ? 'Service' : 'Services'}
+                        </span>
                       )}
                     </div>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform shrink-0" />
